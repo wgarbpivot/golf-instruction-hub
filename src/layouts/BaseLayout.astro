@@ -18,7 +18,7 @@ const {
   activeSlug = "",
 } = Astro.props;
 
-const siteOrigin = Astro.site?.origin ?? "https://golf-instruction-hub.vercel.app";
+const siteOrigin = Astro.site?.origin ?? "https://strikeschoolgolf.com";
 const canonicalUrl = new URL(canonicalPath, siteOrigin).toString();
 const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
 
@@ -37,7 +37,7 @@ const ldList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
     <!-- OpenGraph -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Golf Instruction Hub" />
+    <meta property="og:site_name" content="Strike School Golf" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
@@ -84,7 +84,7 @@ const ldList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
           </span>
           <div>
             <span class="block font-display text-lg font-semibold leading-none text-pine">
-              Golf Instruction Hub
+              Strike School Golf
             </span>
             <span class="block text-[11px] font-medium tracking-wide text-muted">
               TOP 125 VERIFIED YOUTUBE LESSONS
@@ -189,7 +189,7 @@ const ldList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
                   <circle cx="12" cy="19.5" r="2" fill="#faf8f3" stroke="none" />
                 </svg>
               </span>
-              <span class="font-display text-lg font-semibold text-ivory">Golf Instruction Hub</span>
+              <span class="font-display text-lg font-semibold text-ivory">Strike School Golf</span>
             </a>
             <p class="mt-3 max-w-md text-sm leading-relaxed text-ivory/75">
               An independent, data-driven directory of the top 125 YouTube golf instruction videos across Driver, Irons, Wedges, Putting, and Training Aids—ranked transparently by verified views, likes, and engagement ratio.
@@ -231,7 +231,7 @@ const ldList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
         </div>
 
         <div class="mt-10 flex flex-col items-start justify-between gap-3 border-t border-ivory/15 pt-6 text-xs text-ivory/55 sm:flex-row sm:items-center">
-          <p>&copy; {new Date().getFullYear()} Golf Instruction Hub. Independent golf education resource.</p>
+          <p>&copy; {new Date().getFullYear()} Strike School Golf. Independent golf education resource.</p>
           <p>Privacy-enhanced YouTube embeds (youtube-nocookie.com) &middot; Updated weekly.</p>
         </div>
       </div>

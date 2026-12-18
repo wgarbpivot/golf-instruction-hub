@@ -85,7 +85,7 @@ export const CATEGORIES: CategoryMeta[] = [
     name: "Driver",
     shortName: "Driver",
     tagline: "Eliminate the slice, optimize launch, and find more fairways off the tee.",
-    seoTitle: "Top 25 Best Driver Golf Instruction Videos on YouTube | Golf Instruction Hub",
+    seoTitle: "Top 25 Best Driver Golf Instruction Videos on YouTube | Strike School Golf",
     seoDescription:
       "The top 25 YouTube driver golf lessons ranked by Blended Score (verified views, likes, and engagement). Fix your slice, gain distance, and build a repeatable tee shot.",
     intro:
@@ -116,7 +116,7 @@ export const CATEGORIES: CategoryMeta[] = [
     name: "Irons",
     shortName: "Irons",
     tagline: "Compress the golf ball with crisp ball-first, turf-second iron contact.",
-    seoTitle: "Top 25 Best Iron Golf Instruction Videos on YouTube | Golf Instruction Hub",
+    seoTitle: "Top 25 Best Iron Golf Instruction Videos on YouTube | Strike School Golf",
     seoDescription:
       "The top 25 YouTube iron golf lessons ranked by Blended Score. Stop hitting behind the ball, compress your irons, and control low point for consistent approach shots.",
     intro:
@@ -147,7 +147,7 @@ export const CATEGORIES: CategoryMeta[] = [
     name: "Wedges",
     shortName: "Wedges",
     tagline: "Master chipping, pitching, distance wedges, and greenside bunker escapes.",
-    seoTitle: "Top 25 Best Wedge & Short Game Golf Videos on YouTube | Golf Instruction Hub",
+    seoTitle: "Top 25 Best Wedge & Short Game Golf Videos on YouTube | Strike School Golf",
     seoDescription:
       "The top 25 YouTube wedge, chipping, pitching, and bunker lessons ranked by Blended Score. Save strokes around the green with proven short-game fundamentals.",
     intro:
@@ -178,7 +178,7 @@ export const CATEGORIES: CategoryMeta[] = [
     name: "Putting",
     shortName: "Putting",
     tagline: "Start putts on line, dial in lag speed, and eliminate three-putts.",
-    seoTitle: "Top 25 Best Putting Golf Instruction Videos on YouTube | Golf Instruction Hub",
+    seoTitle: "Top 25 Best Putting Golf Instruction Videos on YouTube | Strike School Golf",
     seoDescription:
       "The top 25 YouTube putting lessons ranked by Blended Score. Improve start line, green reading, tempo, and lag putting speed to lower your scores fast.",
     intro:
@@ -209,7 +209,7 @@ export const CATEGORIES: CategoryMeta[] = [
     name: "Training Aids",
     shortName: "Training Aids",
     tagline: "Evidence-backed drills using alignment sticks, impact bags, swing trainers, and mirrors.",
-    seoTitle: "Top 25 Best Golf Training Aid Videos on YouTube | Golf Instruction Hub",
+    seoTitle: "Top 25 Best Golf Training Aid Videos on YouTube | Strike School Golf",
     seoDescription:
       "The top 25 YouTube golf training aid reviews and drill lessons ranked by Blended Score. Learn how to use alignment sticks, impact bags, Orange Whip, Lag Shot, and putting mirrors.",
     intro:
@@ -279,7 +279,7 @@ export const MASTER_LESSON_SCRIPT = [
   {
     chapter: "Opening",
     time: "0:00",
-    text: "Welcome to the Golf Instruction Hub. If you've ever searched YouTube for golf tips, you know there are thousands of lessons, and many of them disagree. So we looked at the most-watched golf instruction videos across five areas: driver, irons, wedges, putting, and training aids. In the next few minutes, I'll walk you through the ideas that keep coming up again and again, in plain language, so you have one clear plan to take to the range.",
+    text: "Welcome to Strike School Golf. If you've ever searched YouTube for golf tips, you know there are thousands of lessons, and many of them disagree. So we looked at the most-watched golf instruction videos across five areas: driver, irons, wedges, putting, and training aids. In the next few minutes, I'll walk you through the ideas that keep coming up again and again, in plain language, so you have one clear plan to take to the range.",
   },
   {
     chapter: "Setup",
@@ -370,7 +370,7 @@ export const SITE_FAQS: { q: string; a: string; category: string; link?: string;
   },
   {
     category: "Rankings",
-    q: "How are the videos on Golf Instruction Hub ranked?",
+    q: "How are the videos on Strike School Golf ranked?",
     a: "Each category's Top 25 is ranked by a Blended Score from 0 to 100: 50% log-scaled views, 25% log-scaled likes, and 25% like-to-view engagement ratio, all normalized against the other 24 videos in the same category. All counts come from verified YouTube metadata.",
     link: "/methodology",
     linkLabel: "Read Full Methodology",

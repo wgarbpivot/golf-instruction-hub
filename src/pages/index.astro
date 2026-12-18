@@ -11,7 +11,7 @@ import {
   dataset,
 } from "../data/site";
 
-const siteOrigin = Astro.site?.origin ?? "https://golf-instruction-hub.vercel.app";
+const siteOrigin = Astro.site?.origin ?? "https://strikeschoolgolf.com";
 
 const categorySummaries = CATEGORIES.map((cat) => {
   const vids = getCategoryVideos(cat.slug);
@@ -27,7 +27,7 @@ const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Golf Instruction Hub",
+    name: "Strike School Golf",
     url: siteOrigin,
     description:
       "The top 125 YouTube golf instruction videos across Driver, Irons, Wedges, Putting, and Training Aids—ranked by verified Blended Score, plus an original 4-minute Master Lesson.",
@@ -35,7 +35,7 @@ const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Golf Instruction Hub Categories",
+    name: "Strike School Golf Categories",
     itemListElement: CATEGORIES.map((cat, idx) => ({
       "@type": "ListItem",
       position: idx + 1,
@@ -47,7 +47,7 @@ const jsonLd = [
 ---
 
 <BaseLayout
-  title="Golf Instruction Hub — Top 125 Ranked YouTube Golf Lessons & Master Lesson"
+  title="Strike School Golf — Top 125 Ranked YouTube Golf Lessons & Master Lesson"
   description="Discover the top 25 YouTube golf instruction videos in Driver, Irons, Wedges, Putting, and Training Aids—ranked by verified Blended Score of views, likes, and engagement."
   canonicalPath="/"
   jsonLd={jsonLd}

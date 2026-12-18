@@ -1,4 +1,4 @@
-# Golf Instruction Hub
+# Strike School Golf
 
 A fast, SEO & AEO-optimized static website built with **Astro** and **Tailwind CSS** that curates the Top 25 YouTube golf instruction videos across five categories (**Driver**, **Irons**, **Wedges**, **Putting**, and **Training Aids**) ranked by a transparent Blended Score, alongside an original 4-minute Master Lesson.
 

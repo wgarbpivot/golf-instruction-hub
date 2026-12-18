@@ -27,7 +27,7 @@ const { meta } = Astro.props;
 const videos = getCategoryVideos(meta.slug);
 const totalViews = getTotalViews(videos);
 const otherCategories = CATEGORIES.filter((c) => c.slug !== meta.slug);
-const siteOrigin = Astro.site?.origin ?? "https://golf-instruction-hub.vercel.app";
+const siteOrigin = Astro.site?.origin ?? "https://strikeschoolgolf.com";
 const pageUrl = new URL("/" + meta.slug, siteOrigin).toString();
 
 const jsonLd = [
