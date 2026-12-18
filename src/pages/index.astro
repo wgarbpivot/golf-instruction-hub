@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import MasterLessonHero from "../components/MasterLessonHero.astro";
+import HomeHero from "../components/HomeHero.astro";
 import CategoryExplorer from "../components/CategoryExplorer.astro";
 import AdSlot from "../components/AdSlot.astro";
 import {
@@ -30,7 +30,7 @@ const jsonLd = [
     name: "Strike School Golf",
     url: siteOrigin,
     description:
-      "The top 125 YouTube golf instruction videos across Driver, Irons, Wedges, Putting, and Training Aids—ranked by verified Blended Score, plus an original 4-minute Master Lesson.",
+      "The top 125 YouTube golf instruction videos across Driver, Irons, Wedges, Putting, and Training Aids—ranked by verified Blended Score of views, likes, and engagement.",
   },
   {
     "@context": "https://schema.org",
@@ -47,20 +47,20 @@ const jsonLd = [
 ---
 
 <BaseLayout
-  title="Strike School Golf — Top 125 Ranked YouTube Golf Lessons & Master Lesson"
+  title="Strike School Golf — Top 125 Ranked YouTube Golf Lessons"
   description="Discover the top 25 YouTube golf instruction videos in Driver, Irons, Wedges, Putting, and Training Aids—ranked by verified Blended Score of views, likes, and engagement."
   canonicalPath="/"
   jsonLd={jsonLd}
 >
-  <!-- Editorial Hero with Master Lesson -->
-  <MasterLessonHero />
+  <!-- Editorial Hero -->
+  <HomeHero />
 
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <AdSlot format="horizontal" minHeight="90px" label="Advertisement" />
   </div>
 
   <!-- Five Category Overview Cards -->
-  <section class="mx-auto max-w-6xl px-4 pt-14 pb-6 sm:px-6">
+  <section id="categories" class="mx-auto max-w-6xl scroll-mt-20 px-4 pt-14 pb-6 sm:px-6">
     <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
       <div>
         <p class="text-xs font-semibold uppercase tracking-widest text-gold">

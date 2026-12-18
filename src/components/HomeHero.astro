@@ -1,0 +1,110 @@
+---
+import {
+  MASTER_LESSON_TAKEAWAYS,
+  CATEGORIES,
+  getAllVideos,
+  getTotalViews,
+  formatCompactNumber,
+  dataset,
+} from "../data/site";
+
+const allVideos = getAllVideos();
+const totalViews = getTotalViews(allVideos);
+---
+
+<section class="relative overflow-hidden bg-pine-dark text-ivory">
+  <!-- Subtle decorative radial highlight -->
+  <div
+    class="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full opacity-20 blur-3xl"
+    style="background: radial-gradient(circle, #c8a24b 0%, transparent 70%);"
+    aria-hidden="true"
+  />
+
+  <div class="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+      <!-- Editorial Eyebrow, Headline & CTAs -->
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-pine/80 px-3.5 py-1 text-xs font-medium tracking-wide text-gold">
+          <span class="h-1.5 w-1.5 rounded-full bg-gold"></span>
+          <span>CURATED FROM {formatCompactNumber(totalViews)}+ VERIFIED YOUTUBE VIEWS</span>
+        </div>
+        <h1 class="mt-4 font-display text-3xl font-semibold leading-tight text-ivory sm:text-5xl">
+          Every Top Golf Lesson on YouTube, Ranked.
+        </h1>
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-ivory/80 sm:text-lg">
+          The 125 best golf instruction videos on YouTube, ranked across Driver, Irons, Wedges, Putting, and Training Aids by a transparent Blended Score of verified views, likes, and engagement.
+        </p>
+
+        <!-- Hero CTAs -->
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a
+            href="#categories"
+            class="inline-flex items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-pine-dark shadow-lg transition-colors hover:bg-ivory"
+          >
+            Browse the Ranked Categories &darr;
+          </a>
+          <a
+            href="/driver"
+            class="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-pine/70 px-5 py-2.5 text-sm font-semibold text-ivory transition-colors hover:border-gold hover:text-gold"
+          >
+            Top 25 Driver Lessons &rarr;
+          </a>
+          <a
+            href="/methodology"
+            class="inline-flex items-center gap-1.5 px-2 py-2.5 text-sm font-semibold text-ivory/85 underline decoration-gold underline-offset-4 transition-colors hover:text-gold"
+          >
+            How we rank &rarr;
+          </a>
+        </div>
+
+        <!-- Quick Jump Pills -->
+        <div class="mt-7 flex flex-wrap gap-2">
+          {
+            CATEGORIES.map((cat) => (
+              <a
+                href={"/" + cat.slug}
+                class="rounded-full border border-ivory/20 bg-pine/70 px-3 py-1 text-xs font-medium text-ivory/90 transition-colors hover:border-gold hover:text-gold"
+              >
+                {cat.name} &rarr;
+              </a>
+            ))
+          }
+        </div>
+        <p class="mt-5 text-xs text-ivory/60">
+          Updated weekly &middot; Data verified {dataset.ranking_updated_at}
+        </p>
+      </div>
+
+      <!-- 6 Core Fundamentals -->
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl border border-ivory/15 bg-pine/55 p-5 sm:p-6">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display text-lg font-semibold text-ivory">
+              6 Core Fundamentals
+            </h2>
+            <span class="text-xs font-medium text-gold">Range Plan</span>
+          </div>
+          <ol class="mt-4 space-y-3.5">
+            {
+              MASTER_LESSON_TAKEAWAYS.map((item) => (
+                <li class="flex gap-3.5 border-b border-ivory/10 pb-3.5 last:border-b-0 last:pb-0">
+                  <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gold/20 text-xs font-bold text-gold border border-gold/40">
+                    {item.num}
+                  </span>
+                  <div>
+                    <h3 class="font-sans text-sm font-semibold text-ivory">
+                      {item.title}
+                    </h3>
+                    <p class="mt-0.5 text-xs leading-relaxed text-ivory/75">
+                      {item.detail}
+                    </p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
