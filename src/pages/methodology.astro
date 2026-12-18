@@ -1,0 +1,153 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { dataset } from "../data/site";
+
+const comparisonRows = [
+  {
+    category: "Driver",
+    blended: 'Rick Shiels — "5 Easy ways to STOP your Golf Slice (FOREVER)" (85.7)',
+    views: 'Top Speed Golf — "Driver Basics For Longer Straighter Golf Shots"',
+    shift: "New #1; former views leader is #7",
+  },
+  {
+    category: "Irons",
+    blended: 'Rick Shiels — "How to stop hitting behind the golf ball (easy fix)" (74.7)',
+    views: 'Top Speed Golf — "How to Hit the Ball Then The Turf With Your Irons"',
+    shift: "New #1; former views leader is #3",
+  },
+  {
+    category: "Wedges",
+    blended: 'Rick Shiels — "The SECRET Chipping Technique - MUST TRY!" (84.9)',
+    views: 'The Art of Simple Golf — "What Nobody Tells You About Chipping Onto The Green"',
+    shift: "New #1; former views leader is #2",
+  },
+  {
+    category: "Putting",
+    blended: 'Rick Shiels — "Easy Putting tips!" (81.4)',
+    views: 'Cahill Golf Schools — "Easiest Putting Technique Ever"',
+    shift: "New #1; former views leader is #5",
+  },
+  {
+    category: "Training Aids",
+    blended: "Top Speed Golf — \"You Will Never Hit Your Driver The Same Again | 3 5's Drill\" (81.9)",
+    views: "Same video",
+    shift: "Unchanged at #1",
+  },
+];
+---
+
+<BaseLayout
+  title="Ranking Methodology — How Our Blended Score Works | Golf Instruction Hub"
+  description="Transparent breakdown of the Golf Instruction Hub Blended Score formula (50% log-scaled views, 25% log-scaled likes, 25% engagement ratio), data verification, and weekly refresh cadence."
+  canonicalPath="/methodology"
+  activeSlug="methodology"
+>
+  <section class="border-b border-rule bg-cream/65">
+    <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+      <p class="text-xs font-semibold uppercase tracking-widest text-gold">
+        Data &amp; Transparency
+      </p>
+      <h1 class="mt-1 font-display text-3xl font-semibold text-pine sm:text-4xl">
+        Blended Score Methodology
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-muted">
+        Every ranking on Golf Instruction Hub is computed from verified YouTube metadata—zero paid placements, zero fabricated numbers.
+      </p>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 space-y-10">
+    <!-- Formula Card -->
+    <section class="rounded-2xl border border-pine/20 bg-pine-dark p-6 text-ivory sm:p-8">
+      <p class="text-xs font-semibold uppercase tracking-widest text-gold">
+        The Formula (0–100 Scale)
+      </p>
+      <p class="mt-3 font-display text-2xl font-semibold text-ivory sm:text-3xl">
+        Blended Score = 100 &times; (0.50 &times; V + 0.25 &times; L + 0.25 &times; R)
+      </p>
+      <div class="mt-6 grid gap-4 sm:grid-cols-3">
+        <div class="rounded-xl border border-ivory/15 bg-pine/70 p-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-gold">V &middot; 50% Weight</span>
+          <p class="mt-1.5 text-xs leading-relaxed text-ivory/85">
+            Min-max normalized <code>ln(views)</code> across the category's 25 videos. Log scaling prevents a single decade-old viral upload from swamping newer, high-impact lessons.
+          </p>
+        </div>
+        <div class="rounded-xl border border-ivory/15 bg-pine/70 p-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-gold">L &middot; 25% Weight</span>
+          <p class="mt-1.5 text-xs leading-relaxed text-ivory/85">
+            Min-max normalized <code>ln(likes)</code> within the category—rewarding videos that golfers actively endorse after watching.
+          </p>
+        </div>
+        <div class="rounded-xl border border-ivory/15 bg-pine/70 p-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-gold">R &middot; 25% Weight</span>
+          <p class="mt-1.5 text-xs leading-relaxed text-ivory/85">
+            Min-max normalized like-to-view ratio (<code>likes &divide; views</code>)—highlighting unusually helpful lessons with strong viewer satisfaction.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rules & Exceptions -->
+    <section class="editorial-card p-6 sm:p-8 space-y-4">
+      <h2 class="font-display text-2xl font-semibold text-pine">
+        Normalization, Missing Data &amp; Ties
+      </h2>
+      <p class="text-sm leading-relaxed text-charcoal/85">
+        Normalization uses the minimum and maximum values <strong>within each category</strong>, so scores compare videos inside Driver, Irons, Wedges, Putting, or Training Aids rather than across categories. Within each signal, the lowest value receives 0 and the highest receives 1.
+      </p>
+      <p class="text-sm leading-relaxed text-charcoal/85">
+        <strong>Zero fabricated metrics:</strong> When YouTube does not report a public like count (currently one video in Training Aids: EyeLine Golf's <em>"How the Pros Use the Putting Mirrors"</em>), we never estimate it. That video's score is renormalized over available signals (<code>100 &times; V</code>), and likes display as <code>N/A</code>. Ties are broken by total view count. Comment counts are displayed for context but not weighted in the score.
+      </p>
+    </section>
+
+    <!-- Blended vs Views Comparison -->
+    <section class="editorial-card overflow-hidden p-6 sm:p-8">
+      <h2 class="font-display text-2xl font-semibold text-pine">
+        Blended Score vs. Pure Views at #1
+      </h2>
+      <p class="mt-2 text-sm text-muted">
+        Incorporating likes and engagement ratio changed the #1 lesson in four of the five categories:
+      </p>
+      <div class="mt-5 overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-rule text-xs uppercase tracking-wider text-muted">
+              <th class="py-2.5 pr-4">Category</th>
+              <th class="py-2.5 pr-4">#1 by Blended Score</th>
+              <th class="py-2.5 pr-4">#1 by Views Alone</th>
+              <th class="py-2.5">Change</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-rule/70">
+            {
+              comparisonRows.map((r) => (
+                <tr>
+                  <td class="py-3 pr-4 font-semibold text-pine whitespace-nowrap">{r.category}</td>
+                  <td class="py-3 pr-4 text-charcoal">{r.blended}</td>
+                  <td class="py-3 pr-4 text-muted">{r.views}</td>
+                  <td class="py-3 text-muted whitespace-nowrap">{r.shift}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Refresh & Caveats -->
+    <section class="editorial-card p-6 sm:p-8 space-y-3">
+      <h2 class="font-display text-2xl font-semibold text-pine">
+        Data Source, Weekly Refresh &amp; Caveats
+      </h2>
+      <p class="text-sm leading-relaxed text-charcoal/85">
+        <strong>Last verified:</strong> {dataset.ranking_updated_at}. {dataset.source}
+      </p>
+      <p class="text-sm leading-relaxed text-charcoal/85">
+        <strong>Weekly cadence:</strong> Our automated refresh routine runs every Monday morning to re-pull YouTube counts, recalculate Blended Scores, and republish the site automatically.
+      </p>
+      <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm text-muted">
+        {dataset.caveats.map((c) => <li>{c}</li>)}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

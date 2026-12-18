@@ -1,0 +1,179 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import {
+  MASTER_LESSON_TAKEAWAYS,
+  MASTER_LESSON_SCRIPT,
+  CATEGORIES,
+  getAllVideos,
+  getTotalViews,
+  formatCompactNumber,
+  dataset,
+} from "../data/site";
+
+const mp4Path = path.resolve(process.cwd(), "public/master-lesson.mp4");
+const hasMasterVideo = fs.existsSync(mp4Path);
+
+const allVideos = getAllVideos();
+const totalViews = getTotalViews(allVideos);
+---
+
+<section class="relative overflow-hidden bg-pine-dark text-ivory">
+  <!-- Subtle decorative radial highlight -->
+  <div
+    class="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full opacity-20 blur-3xl"
+    style="background: radial-gradient(circle, #c8a24b 0%, transparent 70%);"
+    aria-hidden="true"
+  />
+
+  <div class="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
+    <!-- Top Editorial Eyebrow & Headline -->
+    <div class="max-w-3xl">
+      <div class="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-pine/80 px-3.5 py-1 text-xs font-medium tracking-wide text-gold">
+        <span class="h-1.5 w-1.5 rounded-full bg-gold"></span>
+        <span>CURATED FROM {formatCompactNumber(totalViews)}+ VERIFIED YOUTUBE VIEWS</span>
+      </div>
+      <h1 class="mt-4 font-display text-3xl font-semibold leading-tight text-ivory sm:text-5xl">
+        Every Top Golf Lesson on YouTube, Ranked &amp; Synthesized.
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-ivory/80 sm:text-lg">
+        Start with our original 4-minute Master Lesson distilling the fundamentals that recur across the top 125 golf instruction videos—then dive into the ranked Top 25 across Driver, Irons, Wedges, Putting, and Training Aids.
+      </p>
+    </div>
+
+    <!-- Hero Grid: Master Lesson Player + 6 Core Takeaways -->
+    <div class="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">
+      <!-- Video Player / Coming Soon Preview -->
+      <div class="lg:col-span-7">
+        <div class="overflow-hidden rounded-2xl border border-gold/30 bg-pine shadow-2xl">
+          {
+            hasMasterVideo ? (
+              <div class="aspect-video w-full bg-black">
+                <video
+                  controls
+                  preload="metadata"
+                  class="h-full w-full"
+                  aria-label="Golf Instruction Hub AI Master Lesson"
+                >
+                  <source src="/master-lesson.mp4" type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+            ) : (
+              <div class="relative aspect-video w-full bg-gradient-to-br from-pine-dark via-pine to-[#164a39] p-6 sm:p-8 flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-gold/20 border border-gold/40 px-3 py-1 text-xs font-semibold text-gold">
+                    <span class="h-2 w-2 rounded-full bg-gold animate-pulse"></span>
+                    AI Master Lesson &middot; Coming Soon
+                  </span>
+                  <span class="rounded-md bg-pine-dark/75 px-2.5 py-1 text-xs font-medium text-ivory/85 border border-ivory/15">
+                    ~4:30 Runtime &middot; 6 Chapters
+                  </span>
+                </div>
+
+                <div class="my-auto py-4">
+                  <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full border-2 border-gold/70 bg-pine-dark/70 text-gold shadow-lg">
+                    <svg viewBox="0 0 24 24" fill="currentColor" class="h-7 w-7 translate-x-0.5" aria-hidden="true">
+                      <path d="M8 5.14v14l11-7-11-7z" />
+                    </svg>
+                  </div>
+                  <h2 class="mt-4 text-center font-display text-xl font-semibold text-ivory sm:text-2xl">
+                    The Complete Golf Master Lesson
+                  </h2>
+                  <p class="mx-auto mt-1.5 max-w-md text-center text-xs leading-relaxed text-ivory/75 sm:text-sm">
+                    Original AI-synthesized instructional video currently in final rendering. Read all 6 core takeaways and the full timestamped script below while it finishes.
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-1.5">
+                  {
+                    MASTER_LESSON_SCRIPT.slice(1, 7).map((seg) => (
+                      <span class="rounded-full bg-pine-dark/70 border border-ivory/15 px-2.5 py-0.5 text-[11px] text-ivory/80">
+                        {seg.time} {seg.chapter}
+                      </span>
+                    ))
+                  }
+                </div>
+              </div>
+            )
+          }
+
+          <div class="flex flex-wrap items-center justify-between gap-3 border-t border-ivory/10 bg-pine-dark/60 px-5 py-3.5 text-xs text-ivory/75">
+            <span>Original synthesis &middot; Zero copyrighted clips</span>
+            <span>Data verified {dataset.ranking_updated_at}</span>
+          </div>
+        </div>
+
+        <!-- Collapsible Full Script -->
+        <details class="mt-4 rounded-xl border border-ivory/15 bg-pine/60 text-ivory transition-colors open:bg-pine/80">
+          <summary class="flex cursor-pointer items-center justify-between px-5 py-3.5 text-sm font-medium text-ivory hover:text-gold">
+            <span class="flex items-center gap-2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4 text-gold" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+              </svg>
+              Read Full Master Lesson Script (8 Chapters &middot; ~4 min)
+            </span>
+            <span class="text-xs text-gold">Toggle</span>
+          </summary>
+          <div class="space-y-4 border-t border-ivory/10 px-5 py-5 text-sm leading-relaxed text-ivory/85">
+            {
+              MASTER_LESSON_SCRIPT.map((seg) => (
+                <div class="grid gap-1 sm:grid-cols-[110px_1fr] sm:gap-4">
+                  <div class="text-xs font-semibold uppercase tracking-wider text-gold">
+                    {seg.time} &middot; {seg.chapter}
+                  </div>
+                  <p>{seg.text}</p>
+                </div>
+              ))
+            }
+          </div>
+        </details>
+      </div>
+
+      <!-- 6 Core Takeaways -->
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl border border-ivory/15 bg-pine/55 p-5 sm:p-6">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display text-lg font-semibold text-ivory">
+              6 Core Master Takeaways
+            </h2>
+            <span class="text-xs font-medium text-gold">Range Plan</span>
+          </div>
+          <ol class="mt-4 space-y-3.5">
+            {
+              MASTER_LESSON_TAKEAWAYS.map((item) => (
+                <li class="flex gap-3.5 border-b border-ivory/10 pb-3.5 last:border-b-0 last:pb-0">
+                  <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gold/20 text-xs font-bold text-gold border border-gold/40">
+                    {item.num}
+                  </span>
+                  <div>
+                    <h3 class="font-sans text-sm font-semibold text-ivory">
+                      {item.title}
+                    </h3>
+                    <p class="mt-0.5 text-xs leading-relaxed text-ivory/75">
+                      {item.detail}
+                    </p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+
+        <!-- Quick Jump Pills -->
+        <div class="mt-4 flex flex-wrap gap-2">
+          {
+            CATEGORIES.map((cat) => (
+              <a
+                href={"/" + cat.slug}
+                class="rounded-full border border-ivory/20 bg-pine/70 px-3 py-1 text-xs font-medium text-ivory/90 transition-colors hover:border-gold hover:text-gold"
+              >
+                {cat.name} &rarr;
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

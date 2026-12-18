@@ -1,0 +1,44 @@
+---
+interface Props {
+  slot?: string;
+  format?: "auto" | "fluid" | "rectangle" | "horizontal";
+  minHeight?: string;
+  label?: string;
+  className?: string;
+}
+
+const {
+  slot = "",
+  format = "auto",
+  minHeight = "90px",
+  label = "Advertisement",
+  className = "",
+} = Astro.props;
+
+const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+---
+
+{
+  adsenseClient && (
+    <aside
+      aria-label={label}
+      class={"my-8 rounded-xl border border-rule/80 bg-cream/50 px-4 py-3 text-center " + className}
+      style={"min-height: " + minHeight + ";"}
+    >
+      <p class="mb-2 text-[10px] font-medium uppercase tracking-widest text-muted/70">
+        {label}
+      </p>
+      <ins
+        class="adsbygoogle block"
+        style="display:block"
+        data-ad-client={adsenseClient}
+        data-ad-slot={slot}
+        data-ad-format={format}
+        data-full-width-responsive="true"
+      />
+      <script is:inline>
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </aside>
+  )
+}

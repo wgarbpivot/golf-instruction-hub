@@ -1,0 +1,159 @@
+---
+import LiteYouTube from "./LiteYouTube.astro";
+import {
+  CATEGORIES,
+  getCategoryVideos,
+  formatCompactNumber,
+  formatPercent,
+} from "../data/site";
+
+const tabbedData = CATEGORIES.map((cat) => ({
+  meta: cat,
+  top5: getCategoryVideos(cat.slug).slice(0, 5),
+}));
+---
+
+<section id="top-5-explorer" class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+  <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-widest text-gold">
+        Quick Explorer
+      </p>
+      <h2 class="mt-1 font-display text-2xl font-semibold text-pine sm:text-3xl">
+        Top 5 Lessons Across Every Category
+      </h2>
+      <p class="mt-1.5 max-w-2xl text-sm text-muted">
+        Click any category tab to preview its top 5 videos by Blended Score. Videos load on click via privacy-enhanced YouTube embeds for instant page speed.
+      </p>
+    </div>
+  </div>
+
+  <!-- Category Tabs -->
+  <div
+    class="mt-6 flex flex-wrap gap-2 border-b border-rule pb-4"
+    role="tablist"
+    aria-label="Golf instruction categories"
+  >
+    {
+      tabbedData.map((group, idx) => (
+        <button
+          type="button"
+          role="tab"
+          data-explorer-tab={group.meta.slug}
+          aria-selected={idx === 0 ? "true" : "false"}
+          class:list={[
+            "explorer-tab rounded-full px-4 py-2 text-sm font-medium transition-colors cursor-pointer",
+            idx === 0
+              ? "bg-pine text-ivory shadow-sm"
+              : "bg-cream text-charcoal hover:bg-gold-soft hover:text-pine",
+          ]}
+        >
+          {group.meta.name}
+        </button>
+      ))
+    }
+  </div>
+
+  <!-- Tab Panels -->
+  <div class="mt-6">
+    {
+      tabbedData.map((group, idx) => (
+        <div
+          data-explorer-panel={group.meta.slug}
+          class:list={["explorer-panel", idx !== 0 && "hidden"]}
+        >
+          <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {group.top5.map((v) => (
+              <article class="editorial-card flex flex-col overflow-hidden p-4">
+                <LiteYouTube
+                  videoId={v.video_id}
+                  title={v.title}
+                  duration={v.duration}
+                  rank={v.rank}
+                />
+                <div class="mt-3.5 flex items-center justify-between gap-2">
+                  <span class="score-pill inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold">
+                    Score {v.blended_score.toFixed(1)}
+                  </span>
+                  <span class="text-xs font-medium text-muted truncate">
+                    {v.channel}
+                  </span>
+                </div>
+                <h3 class="mt-2 font-display text-base font-semibold leading-snug text-charcoal">
+                  <a
+                    href={v.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:text-pine transition-colors"
+                  >
+                    {v.title}
+                  </a>
+                </h3>
+                <p class="mt-1.5 flex-1 text-xs leading-relaxed text-muted">
+                  {v.summary}
+                </p>
+                <dl class="mt-3.5 grid grid-cols-3 gap-2 border-t border-rule pt-3 text-center">
+                  <div>
+                    <dt class="text-[10px] uppercase tracking-wider text-muted">Views</dt>
+                    <dd class="text-xs font-semibold text-charcoal">{formatCompactNumber(v.view_count)}</dd>
+                  </div>
+                  <div>
+                    <dt class="text-[10px] uppercase tracking-wider text-muted">Likes</dt>
+                    <dd class="text-xs font-semibold text-charcoal">{formatCompactNumber(v.like_count)}</dd>
+                  </div>
+                  <div>
+                    <dt class="text-[10px] uppercase tracking-wider text-muted">Engage</dt>
+                    <dd class="text-xs font-semibold text-pine">{formatPercent(v.like_to_view_pct)}</dd>
+                  </div>
+                </dl>
+              </article>
+            ))}
+
+            <!-- 6th Card: Link to Full Top 25 -->
+            <a
+              href={"/" + group.meta.slug}
+              class="group flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-rule bg-cream/60 p-6 text-center transition-colors hover:border-pine hover:bg-gold-soft/50"
+            >
+              <span class="flex h-12 w-12 items-center justify-center rounded-full bg-pine text-gold transition-transform group-hover:scale-110">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7" />
+                </svg>
+              </span>
+              <span class="mt-4 font-display text-lg font-semibold text-pine">
+                Explore All 25 {group.meta.name} Videos
+              </span>
+              <span class="mt-1.5 text-xs text-muted">
+                Sort by views, likes, engagement ratio, or newest &amp; search by topic.
+              </span>
+            </a>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const tabs = document.querySelectorAll(".explorer-tab");
+    const panels = document.querySelectorAll(".explorer-panel");
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const slug = tab.getAttribute("data-explorer-tab");
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.setAttribute("aria-selected", String(active));
+          t.classList.toggle("bg-pine", active);
+          t.classList.toggle("text-ivory", active);
+          t.classList.toggle("shadow-sm", active);
+          t.classList.toggle("bg-cream", !active);
+          t.classList.toggle("text-charcoal", !active);
+        });
+        panels.forEach((p) => {
+          const match = p.getAttribute("data-explorer-panel") === slug;
+          p.classList.toggle("hidden", !match);
+        });
+      });
+    });
+  })();
+</script>

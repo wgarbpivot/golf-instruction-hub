@@ -1,0 +1,77 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getAllVideos, getTotalViews, formatCompactNumber } from "../data/site";
+
+const allVideos = getAllVideos();
+const totalViews = getTotalViews(allVideos);
+---
+
+<BaseLayout
+  title="Advertise & Sponsor | Golf Instruction Hub"
+  description="Partner with Golf Instruction Hub via display advertising or direct category sponsorships targeting active golfers researching driver, iron, wedge, putting, and training aid lessons."
+  canonicalPath="/advertise"
+  activeSlug="advertise"
+>
+  <section class="border-b border-rule bg-cream/65">
+    <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+      <p class="text-xs font-semibold uppercase tracking-widest text-gold">
+        Partnerships &amp; Media Kit
+      </p>
+      <h1 class="mt-1 font-display text-3xl font-semibold text-pine sm:text-4xl">
+        Advertise on Golf Instruction Hub
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-muted">
+        Reach high-intent golfers actively working on their game across Driver, Irons, Wedges, Putting, and Training Aids.
+      </p>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 space-y-8">
+    <div class="grid gap-4 sm:grid-cols-3">
+      <div class="editorial-card p-5 text-center">
+        <span class="block font-display text-3xl font-semibold text-pine">125</span>
+        <span class="mt-1 block text-xs font-medium uppercase tracking-wider text-muted">Curated Top Lessons</span>
+      </div>
+      <div class="editorial-card p-5 text-center">
+        <span class="block font-display text-3xl font-semibold text-pine">5</span>
+        <span class="mt-1 block text-xs font-medium uppercase tracking-wider text-muted">High-Intent Categories</span>
+      </div>
+      <div class="editorial-card p-5 text-center">
+        <span class="block font-display text-3xl font-semibold text-pine">{formatCompactNumber(totalViews)}+</span>
+        <span class="mt-1 block text-xs font-medium uppercase tracking-wider text-muted">Curated Video Views</span>
+      </div>
+    </div>
+
+    <section class="editorial-card p-6 sm:p-8 space-y-4">
+      <h2 class="font-display text-2xl font-semibold text-pine">
+        Available Placement Opportunities
+      </h2>
+      <ul class="space-y-3 text-sm text-charcoal/85">
+        <li class="flex gap-3">
+          <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-gold" />
+          <span><strong>Programmatic Display Ads:</strong> Clean, fixed-height responsive units placed below the Master Lesson hero and in-feed between ranked lessons (after ranks #5 and #15) to protect Core Web Vitals and user experience.</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-gold" />
+          <span><strong>Category Sponsorships:</strong> Exclusive "Presented By" sponsorship on any of our five category hubs—Driver, Irons, Wedges, Putting, or Training Aids—ideal for club makers, launch monitors, ball brands, and training aid companies.</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-gold" />
+          <span><strong>Editorial Integrity:</strong> All sponsorships and display units are clearly labeled and strictly separated from our algorithmic Blended Score rankings.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="rounded-2xl border border-pine/20 bg-pine-dark p-6 text-ivory sm:p-8">
+      <h2 class="font-display text-2xl font-semibold text-ivory">
+        Interested in Sponsoring a Category?
+      </h2>
+      <p class="mt-2 text-sm leading-relaxed text-ivory/80">
+        We partner with golf equipment brands, training aid makers, golf travel destinations, and instruction platforms. Direct sponsor inquiries and media kit requests are opening alongside our custom domain launch.
+      </p>
+      <p class="mt-4 text-xs text-gold">
+        Check back soon for our direct sponsor contact email or reach out via our GitHub repository.
+      </p>
+    </section>
+  </div>
+</BaseLayout>

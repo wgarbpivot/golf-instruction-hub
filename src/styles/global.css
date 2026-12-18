@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pine: #0f3d2e;
+  --color-pine-dark: #0a2a1f;
+  --color-pine-light: #195642;
+  --color-ivory: #faf8f3;
+  --color-cream: #f2ede2;
+  --color-charcoal: #181c1a;
+  --color-muted: #525b56;
+  --color-gold: #c8a24b;
+  --color-gold-soft: #f5eedb;
+  --color-rule: #e4ded0;
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    letter-spacing: -0.02em;
+  }
+}
+
+.editorial-card {
+  background: #ffffff;
+  border: 1px solid var(--color-rule);
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(15, 61, 46, 0.04);
+  transition: box-shadow 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.editorial-card:hover {
+  border-color: #d2c8b0;
+  box-shadow: 0 10px 28px -12px rgba(15, 61, 46, 0.14);
+}
+
+.score-pill {
+  background: linear-gradient(135deg, #0f3d2e 0%, #195642 100%);
+  color: #faf8f3;
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}

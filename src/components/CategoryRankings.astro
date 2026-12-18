@@ -1,0 +1,322 @@
+---
+import LiteYouTube from "./LiteYouTube.astro";
+import AdSlot from "./AdSlot.astro";
+import {
+  type CuratedVideo,
+  formatCompactNumber,
+  formatFullNumber,
+  formatPercent,
+  formatUploadDate,
+} from "../data/site";
+
+interface Props {
+  videos: CuratedVideo[];
+  categoryName: string;
+  isTrainingAids?: boolean;
+}
+
+const { videos, categoryName, isTrainingAids = false } = Astro.props;
+---
+
+<section aria-label={categoryName + " Ranked Videos"} class="mt-8">
+  <!-- Interactive Controls Bar -->
+  <div class="rounded-2xl border border-rule bg-white p-4 shadow-xs sm:p-5">
+    <div class="grid gap-3 md:grid-cols-12 md:items-center">
+      <!-- Search -->
+      <div class="md:col-span-5">
+        <label for="video-search" class="sr-only">Search {categoryName} videos</label>
+        <div class="relative">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path stroke-linecap="round" d="m20 20-3.5-3.5" />
+          </svg>
+          <input
+            id="video-search"
+            type="search"
+            placeholder={
+              isTrainingAids
+                ? "Search title, coach, or aid (e.g. Orange Whip, mirror)..."
+                : "Search title, coach, or topic..."
+            }
+            class="w-full rounded-xl border border-rule bg-ivory/60 py-2 pl-9 pr-3 text-sm text-charcoal placeholder:text-muted/70 focus:border-pine focus:bg-white focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <!-- Sort -->
+      <div class="md:col-span-4">
+        <label for="video-sort" class="sr-only">Sort videos by</label>
+        <select
+          id="video-sort"
+          class="w-full rounded-xl border border-rule bg-ivory/60 px-3 py-2 text-sm font-medium text-charcoal focus:border-pine focus:bg-white focus:outline-none"
+        >
+          <option value="blended">Sort: Blended Score (Default)</option>
+          <option value="views">Sort: Most Views</option>
+          <option value="likes">Sort: Most Likes</option>
+          <option value="ratio">Sort: Highest Engagement Ratio</option>
+          <option value="newest">Sort: Newest Upload</option>
+        </select>
+      </div>
+
+      <!-- Top 5 / All 25 Toggle -->
+      <div class="md:col-span-3 flex justify-end">
+        <div class="inline-flex w-full rounded-xl border border-rule bg-cream/70 p-1 md:w-auto" role="group" aria-label="Show count">
+          <button
+            type="button"
+            data-limit-btn="all"
+            class="limit-btn flex-1 rounded-lg bg-pine px-3 py-1.5 text-xs font-semibold text-ivory transition-colors cursor-pointer md:flex-none"
+          >
+            All 25
+          </button>
+          <button
+            type="button"
+            data-limit-btn="top5"
+            class="limit-btn flex-1 rounded-lg px-3 py-1.5 text-xs font-semibold text-charcoal hover:text-pine transition-colors cursor-pointer md:flex-none"
+          >
+            Top 5
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-rule/70 pt-3 text-xs text-muted">
+      <p id="results-summary">
+        Showing <strong class="text-charcoal">{videos.length}</strong> of {videos.length} verified {categoryName} lessons
+      </p>
+      <button
+        id="reset-filters"
+        type="button"
+        class="hidden font-medium text-pine underline underline-offset-2 hover:text-gold cursor-pointer"
+      >
+        Reset filters
+      </button>
+    </div>
+  </div>
+
+  <!-- Ranked Video List -->
+  <div id="video-list" class="mt-6 space-y-5">
+    {
+      videos.map((v, index) => (
+        <>
+          <article
+            class="video-card editorial-card overflow-hidden p-4 sm:p-5"
+            data-rank={v.rank}
+            data-blended={v.blended_score}
+            data-views={v.view_count}
+            data-likes={v.like_count ?? -1}
+            data-ratio={v.like_to_view_pct ?? -1}
+            data-date={v.upload_date}
+            data-search={[
+              v.title,
+              v.channel,
+              v.summary,
+              v.training_aids_featured ?? "",
+            ]
+              .join(" ")
+              .toLowerCase()}
+          >
+            <div class="grid gap-5 md:grid-cols-12 md:items-start">
+              <!-- Left: Lite YouTube Embed -->
+              <div class="md:col-span-5 lg:col-span-4">
+                <LiteYouTube
+                  videoId={v.video_id}
+                  title={v.title}
+                  duration={v.duration}
+                  rank={v.rank}
+                />
+              </div>
+
+              <!-- Right: Editorial Details & Verified Metrics -->
+              <div class="md:col-span-7 lg:col-span-8 flex flex-col justify-between">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="score-pill inline-flex items-center gap-1 rounded-full px-3 py-0.5 text-xs font-semibold">
+                      Blended Score: {v.blended_score.toFixed(1)}
+                    </span>
+                    <span class="rounded-full bg-cream px-2.5 py-0.5 text-xs font-medium text-charcoal">
+                      Views Rank #{v.views_rank}
+                    </span>
+                    {
+                      isTrainingAids && v.training_aids_featured && (
+                        <span class="rounded-full border border-gold/50 bg-gold-soft px-2.5 py-0.5 text-xs font-semibold text-pine">
+                          Aid: {v.training_aids_featured}
+                        </span>
+                      )
+                    }
+                  </div>
+
+                  <h2 class="mt-2.5 font-display text-lg font-semibold leading-snug text-charcoal sm:text-xl">
+                    <a
+                      href={v.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="hover:text-pine transition-colors"
+                    >
+                      {v.title}
+                    </a>
+                  </h2>
+
+                  <p class="mt-1 text-xs font-medium text-muted">
+                    By <span class="text-charcoal">{v.channel}</span> &middot; Uploaded{" "}
+                    {formatUploadDate(v.upload_date)} &middot; Duration {v.duration}
+                  </p>
+
+                  <p class="mt-3 text-sm leading-relaxed text-charcoal/85">
+                    {v.summary}
+                  </p>
+
+                  <p class="mt-1.5 text-xs text-muted">
+                    {v.ranking_rationale}
+                  </p>
+                </div>
+
+                <!-- Metrics Row -->
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-3.5">
+                  <dl class="grid grid-cols-2 gap-x-5 gap-y-2 sm:grid-cols-4">
+                    <div>
+                      <dt class="text-[10px] font-medium uppercase tracking-wider text-muted">Views</dt>
+                      <dd class="text-sm font-semibold text-charcoal" title={formatFullNumber(v.view_count)}>
+                        {formatCompactNumber(v.view_count)}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt class="text-[10px] font-medium uppercase tracking-wider text-muted">Likes</dt>
+                      <dd class="text-sm font-semibold text-charcoal" title={formatFullNumber(v.like_count)}>
+                        {formatCompactNumber(v.like_count)}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt class="text-[10px] font-medium uppercase tracking-wider text-muted">Like / View</dt>
+                      <dd class="text-sm font-semibold text-pine">
+                        {formatPercent(v.like_to_view_pct)}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt class="text-[10px] font-medium uppercase tracking-wider text-muted">Comments</dt>
+                      <dd class="text-sm font-semibold text-charcoal" title={formatFullNumber(v.comment_count)}>
+                        {formatCompactNumber(v.comment_count)}
+                      </dd>
+                    </div>
+                  </dl>
+
+                  <a
+                    href={v.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 rounded-lg border border-rule bg-ivory px-3 py-1.5 text-xs font-semibold text-pine transition-colors hover:border-pine hover:bg-pine hover:text-ivory"
+                  >
+                    Watch on YouTube
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-3.5 w-3.5" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6m4-3h6v6m-11 5L21 3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          {index === 4 && <AdSlot format="fluid" minHeight="100px" label="Sponsored" />}
+          {index === 14 && <AdSlot format="fluid" minHeight="100px" label="Sponsored" />}
+        </>
+      ))
+    }
+  </div>
+
+  <!-- Empty state -->
+  <div id="empty-state" class="hidden mt-8 rounded-2xl border border-rule bg-white p-10 text-center">
+    <p class="font-display text-lg font-semibold text-pine">No matching lessons found</p>
+    <p class="mt-1 text-sm text-muted">Try clearing your search term or switching back to All 25.</p>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const listEl = document.getElementById("video-list");
+    const searchEl = document.getElementById("video-search");
+    const sortEl = document.getElementById("video-sort");
+    const limitBtns = document.querySelectorAll(".limit-btn");
+    const summaryEl = document.getElementById("results-summary");
+    const resetBtn = document.getElementById("reset-filters");
+    const emptyEl = document.getElementById("empty-state");
+
+    if (!listEl) return;
+    const cards = Array.from(listEl.querySelectorAll(".video-card"));
+    const total = cards.length;
+    let limitMode = "all";
+
+    function applyFilters() {
+      const q = (searchEl ? searchEl.value : "").trim().toLowerCase();
+      const sortBy = sortEl ? sortEl.value : "blended";
+
+      const sorted = [...cards].sort((a, b) => {
+        if (sortBy === "views") return Number(b.dataset.views) - Number(a.dataset.views);
+        if (sortBy === "likes") return Number(b.dataset.likes) - Number(a.dataset.likes);
+        if (sortBy === "ratio") return Number(b.dataset.ratio) - Number(a.dataset.ratio);
+        if (sortBy === "newest") return String(b.dataset.date).localeCompare(String(a.dataset.date));
+        return Number(a.dataset.rank) - Number(b.dataset.rank);
+      });
+
+      let shown = 0;
+      sorted.forEach((card) => {
+        const hay = card.dataset.search || "";
+        const matchesQuery = !q || hay.includes(q);
+        const withinLimit = limitMode === "all" || shown < 5;
+        const visible = matchesQuery && withinLimit;
+        card.classList.toggle("hidden", !visible);
+        if (visible) shown++;
+        listEl.appendChild(card);
+      });
+
+      if (summaryEl) {
+        summaryEl.innerHTML =
+          "Showing <strong class=\"text-charcoal\">" +
+          shown +
+          "</strong> of " +
+          total +
+          " verified lessons";
+      }
+
+      const isFiltered = Boolean(q) || sortBy !== "blended" || limitMode !== "all";
+      if (resetBtn) resetBtn.classList.toggle("hidden", !isFiltered);
+      if (emptyEl) emptyEl.classList.toggle("hidden", shown > 0);
+    }
+
+    if (searchEl) searchEl.addEventListener("input", applyFilters);
+    if (sortEl) sortEl.addEventListener("change", applyFilters);
+
+    limitBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        limitMode = btn.getAttribute("data-limit-btn") || "all";
+        limitBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("bg-pine", active);
+          b.classList.toggle("text-ivory", active);
+          b.classList.toggle("text-charcoal", !active);
+        });
+        applyFilters();
+      });
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        if (searchEl) searchEl.value = "";
+        if (sortEl) sortEl.value = "blended";
+        limitMode = "all";
+        limitBtns.forEach((b) => {
+          const active = b.getAttribute("data-limit-btn") === "all";
+          b.classList.toggle("bg-pine", active);
+          b.classList.toggle("text-ivory", active);
+          b.classList.toggle("text-charcoal", !active);
+        });
+        applyFilters();
+      });
+    }
+  })();
+</script>

@@ -1,0 +1,55 @@
+---
+interface Props {
+  videoId: string;
+  title: string;
+  duration?: string;
+  rank?: number;
+}
+
+const { videoId, title, duration, rank } = Astro.props;
+const thumbUrl = "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg";
+---
+
+<div
+  class="lite-yt group relative aspect-video w-full overflow-hidden rounded-xl bg-pine-dark cursor-pointer select-none"
+  data-video-id={videoId}
+  data-video-title={title}
+  role="button"
+  tabindex="0"
+  aria-label={"Play YouTube video: " + title}
+>
+  <img
+    src={thumbUrl}
+    alt={title}
+    loading="lazy"
+    decoding="async"
+    width="480"
+    height="360"
+    class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+  />
+  <div class="absolute inset-0 bg-gradient-to-t from-pine-dark/70 via-pine-dark/15 to-transparent transition-opacity duration-200 group-hover:from-pine-dark/60" />
+
+  {
+    rank != null && (
+      <span class="absolute top-2.5 left-2.5 rounded-full bg-pine-dark/90 px-2.5 py-0.5 text-xs font-semibold text-ivory backdrop-blur-sm border border-gold/40">
+        #{rank}
+      </span>
+    )
+  }
+
+  {
+    duration && (
+      <span class="absolute bottom-2.5 right-2.5 rounded-md bg-charcoal/85 px-2 py-0.5 text-xs font-medium text-ivory backdrop-blur-sm">
+        {duration}
+      </span>
+    )
+  }
+
+  <div class="absolute inset-0 flex items-center justify-center">
+    <div class="flex h-14 w-14 items-center justify-center rounded-full bg-pine/95 text-ivory shadow-lg ring-2 ring-gold/80 transition-transform duration-200 group-hover:scale-110 group-hover:bg-pine">
+      <svg viewBox="0 0 24 24" fill="currentColor" class="h-6 w-6 translate-x-0.5" aria-hidden="true">
+        <path d="M8 5.14v14l11-7-11-7z" />
+      </svg>
+    </div>
+  </div>
+</div>
