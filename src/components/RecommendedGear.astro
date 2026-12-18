@@ -1,0 +1,42 @@
+---
+import GearCard from "./GearCard.astro";
+import { getGearForCategory } from "../data/gear";
+import type { CategorySlug } from "../data/site";
+
+interface Props {
+  slug: CategorySlug;
+  categoryName: string;
+}
+
+const { slug, categoryName } = Astro.props;
+const products = getGearForCategory(slug);
+---
+
+{
+  products.length > 0 && (
+    <section class="mt-16 rounded-2xl border border-rule bg-cream/55 p-5 sm:p-8" aria-labelledby="recommended-gear-heading">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-gold">Gear &amp; Training Aids</p>
+          <h2 id="recommended-gear-heading" class="mt-1 font-display text-2xl font-semibold text-pine">
+            Recommended Gear for {categoryName}
+          </h2>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+            Tools that complement the {categoryName.toLowerCase()} lessons above, each with a hands-on YouTube review.
+          </p>
+        </div>
+        <a href={"/gear#" + slug} class="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-pine hover:underline">
+          See all recommended gear &rarr;
+        </a>
+      </div>
+
+      <div class="mt-6 grid gap-6 md:grid-cols-2">
+        {products.map((p) => <GearCard product={p} headingLevel="h3" />)}
+      </div>
+
+      <p class="mt-4 text-[11px] leading-snug text-muted/85">
+        Disclosure: Some product links may earn Strike School Golf a commission at no extra cost to you. This never affects our video rankings.
+      </p>
+    </section>
+  )
+}

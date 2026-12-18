@@ -1,0 +1,77 @@
+---
+import LiteYouTube from "./LiteYouTube.astro";
+import { type GearProduct, gearHref, isAffiliateLink } from "../data/gear";
+
+interface Props {
+  product: GearProduct;
+  headingLevel?: "h2" | "h3";
+}
+
+const { product: p, headingLevel = "h3" } = Astro.props;
+const Heading = headingLevel;
+const href = gearHref(p);
+const affiliate = isAffiliateLink(p);
+let retailer = "";
+try {
+  retailer = new URL(p.productUrl).hostname.replace(/^www\./, "");
+} catch {
+  retailer = "";
+}
+---
+
+<article
+  class="editorial-card gear-card flex flex-col overflow-hidden"
+  data-category={p.category}
+  id={p.id}
+>
+  <div class="p-4 pb-0 sm:p-5 sm:pb-0">
+    <LiteYouTube videoId={p.video.videoId} title={p.video.title} duration={p.video.duration} />
+    <p class="mt-2 text-xs leading-snug text-muted">
+      <span class="font-medium text-charcoal/80">Video:</span>{" "}
+      <a href={p.video.url} target="_blank" rel="noopener noreferrer" class="hover:text-pine hover:underline">
+        {p.video.title}
+      </a>
+      <span class="text-muted/80"> &middot; {p.video.channel}</span>
+    </p>
+  </div>
+
+  <div class="flex flex-1 flex-col p-4 pt-3 sm:p-5 sm:pt-4">
+    <div class="flex items-center justify-between gap-3">
+      <span class="rounded-full border border-gold/40 bg-gold-soft px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-pine">
+        {p.categoryName}
+      </span>
+      <span class="text-xs font-medium text-muted">{p.brand}</span>
+    </div>
+
+    <Heading class="mt-2.5 font-display text-xl font-semibold leading-snug text-pine">
+      {p.name}
+    </Heading>
+
+    <p class="mt-2 text-sm leading-relaxed text-charcoal/85">
+      <span class="font-semibold text-charcoal">Why it helps your game:</span> {p.takeaway}
+    </p>
+
+    <div class="mt-auto pt-4">
+      <div class="flex items-end justify-between gap-3 border-t border-rule pt-4">
+        <div>
+          <p class="text-[11px] font-medium uppercase tracking-wider text-muted">Price</p>
+          <p class="font-display text-2xl font-semibold text-pine">{p.price}</p>
+        </div>
+        <a
+          href={href}
+          target="_blank"
+          rel={affiliate ? "noopener noreferrer sponsored" : "noopener noreferrer"}
+          class="inline-flex items-center gap-1.5 rounded-lg bg-pine px-4 py-2.5 text-sm font-semibold text-ivory shadow-sm transition-colors hover:bg-pine-light"
+        >
+          Check Price / View Product
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
+          </svg>
+        </a>
+      </div>
+      <p class="mt-2 text-[11px] leading-snug text-muted/85">
+        {p.priceNote}{retailer && <> &middot; Links to {retailer}</>}
+      </p>
+    </div>
+  </div>
+</article>

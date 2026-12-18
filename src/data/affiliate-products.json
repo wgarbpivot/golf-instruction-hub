@@ -1,0 +1,366 @@
+{
+  "updated_at": "2026-12-18 America/New_York",
+  "link_policy": "affiliateUrl stays empty until Strike School Golf is approved for a program and supplies its own tracking link. While affiliateUrl is empty, the site links to the clean productUrl. Never add third-party referral parameters.",
+  "programs": [
+    {
+      "id": "superspeed",
+      "name": "SuperSpeed Golf Affiliate Program",
+      "network": "Affiliatly (direct)",
+      "commission": "10% on all referred, completed sales",
+      "cookie": "Not published",
+      "signupUrl": "https://www.affiliatly.com/af-1023702/affiliate.panel?mode=register",
+      "source": "Official SuperSpeed affiliate registration page (Affiliatly)"
+    },
+    {
+      "id": "stack",
+      "name": "The Stack System Affiliate Program",
+      "network": "Affiliatly (direct)",
+      "commission": "10% on TheStack hardware sales of $200 or more",
+      "cookie": "Not published",
+      "signupUrl": "https://s2.affiliatly.com/af-1045519/affiliate.panel?mode=register&hash=5a1e3ef2b8",
+      "source": "Official The Stack System affiliate registration page (Affiliatly)"
+    },
+    {
+      "id": "rapsodo",
+      "name": "Rapsodo Golf Brand Ambassador Program",
+      "network": "Direct (Rapsodo)",
+      "commission": "Up to 10% on golf products sold on Rapsodo.com",
+      "cookie": "Not published",
+      "signupUrl": "https://rapsodo.com/pages/rapsodo-golf-brand-ambassador-program",
+      "source": "Official Rapsodo Golf Brand Ambassador page"
+    },
+    {
+      "id": "shotscope",
+      "name": "Shot Scope Ambassador Program",
+      "network": "Direct (Shot Scope)",
+      "commission": "10%",
+      "cookie": "Not published",
+      "signupUrl": "https://shotscope.com/us/ambassador-program/",
+      "source": "Official Shot Scope ambassador page"
+    },
+    {
+      "id": "callaway",
+      "name": "Callaway Golf Affiliate Program",
+      "network": "Partnerize",
+      "commission": "Starting at 6% (Callaway's page); third-party directories list 6-9% tiered",
+      "cookie": "Not stated on Callaway's page; third-party directories list 30-45 days",
+      "signupUrl": "https://www.callawaygolf.com/become-an-affiliate",
+      "source": "Official Callaway 'Become an Affiliate' page"
+    },
+    {
+      "id": "bushnell",
+      "name": "Bushnell Golf Affiliate Program",
+      "network": "Direct (Bushnell Golf)",
+      "commission": "Not stated on Bushnell's page; third-party directories list 3% base, tiered to 6%",
+      "cookie": "Not stated on Bushnell's page; third-party directories list 30 days",
+      "signupUrl": "https://www.bushnellgolf.com/pages/affiliate-program",
+      "source": "Official Bushnell Golf affiliate page; rates from third-party directories"
+    },
+    {
+      "id": "globalgolf",
+      "name": "GlobalGolf Affiliate Partner Program",
+      "network": "Third-party directories disagree (FlexOffers or LinkConnector)",
+      "commission": "Not stated on GlobalGolf's page; third-party directories list 6% to 7-10%",
+      "cookie": "Third-party directories list 30 days",
+      "signupUrl": "https://globalgolf.com/affiliates/",
+      "source": "Official GlobalGolf affiliates page; rates from third-party directories"
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon Associates",
+      "network": "Amazon (direct)",
+      "commission": "3% for Sports (US standard rate)",
+      "cookie": "24-hour session (items added to cart within 24h still count if ordered within 89 days)",
+      "signupUrl": "https://affiliate-program.amazon.com/",
+      "source": "Amazon Associates fee schedule as archived/quoted by third-party rate trackers (Amazon blocked direct fetch)"
+    },
+    {
+      "id": "hackmotion",
+      "name": "HackMotion Partner Program",
+      "network": "Direct (HackMotion)",
+      "commission": "Not published ('earn a commission on every sale')",
+      "cookie": "Not published",
+      "signupUrl": "https://hackmotion.com/partners-hpa/",
+      "source": "Official HackMotion partner page; requires 3,000+ YouTube subscribers or 10,000+ Instagram/TikTok followers"
+    }
+  ],
+  "products": [
+    {
+      "id": "garmin-approach-r10",
+      "name": "Garmin Approach R10",
+      "brand": "Garmin",
+      "category": "driver",
+      "categoryName": "Driver",
+      "price": "$499.99",
+      "priceNote": "Garmin.com price, checked Dec 18, 2026",
+      "productUrl": "https://www.garmin.com/en-US/p/695391/pn/010-02356-00/",
+      "affiliateUrl": "",
+      "affiliateProgramId": "amazon",
+      "fallbackProgramIds": [
+        "globalgolf"
+      ],
+      "takeaway": "A portable launch monitor that shows club speed, ball speed, launch angle and carry on every drive, so you can measure whether a driver fix is actually working instead of guessing from ball flight.",
+      "video": {
+        "videoId": "utMIq0aNxLI",
+        "title": "Would I Still Buy the Garmin R10 Knowing This?",
+        "channel": "Jon Perkins Golf",
+        "url": "https://www.youtube.com/watch?v=utMIq0aNxLI",
+        "thumbnail": "https://i.ytimg.com/vi/utMIq0aNxLI/hqdefault.jpg",
+        "duration": "8:00",
+        "durationSeconds": 480,
+        "uploadDate": "2023-03-16",
+        "viewCount": 391080,
+        "verifiedVia": "YouTube oEmbed + yt-dlp metadata on 2026-12-18"
+      }
+    },
+    {
+      "id": "rapsodo-mlm2pro",
+      "name": "Rapsodo MLM2PRO",
+      "brand": "Rapsodo",
+      "category": "driver",
+      "categoryName": "Driver",
+      "price": "$549.99",
+      "priceNote": "Sale price on Rapsodo.com (regular $699.99), checked Dec 18, 2026",
+      "productUrl": "https://rapsodo.com/products/mlm2pro",
+      "affiliateUrl": "",
+      "affiliateProgramId": "rapsodo",
+      "fallbackProgramIds": [
+        "amazon"
+      ],
+      "takeaway": "A camera-and-radar launch monitor that adds spin rate, spin axis and a shot-tracer video replay, which makes it easier to see the open face or glancing strike behind a slice.",
+      "video": {
+        "videoId": "Avhy8gnY7Q0",
+        "title": "Is the Rapsodo MLM2PRO Still WORTH IT in 2026?",
+        "channel": "Golficity",
+        "url": "https://www.youtube.com/watch?v=Avhy8gnY7Q0",
+        "thumbnail": "https://i.ytimg.com/vi/Avhy8gnY7Q0/hqdefault.jpg",
+        "duration": "11:57",
+        "durationSeconds": 717,
+        "uploadDate": "2026-03-31",
+        "viewCount": 890848,
+        "verifiedVia": "YouTube oEmbed + yt-dlp metadata on 2026-12-18"
+      }
+    },
+    {
+      "id": "callaway-quantum-max-irons",
+      "name": "Callaway Quantum Max Irons",
+      "brand": "Callaway",
+      "category": "irons",
+      "categoryName": "Irons",
+      "price": "$999.98",
+      "priceNote": "Sale price for the set on CallawayGolf.com (regular $1,099.98), checked Dec 18, 2026",
+      "productUrl": "https://www.callawaygolf.com/golf-clubs/irons/irons-2026-quantum-max.html",
+      "affiliateUrl": "",
+      "affiliateProgramId": "callaway",
+      "fallbackProgramIds": [
+        "globalgolf",
+        "amazon"
+      ],
+      "takeaway": "A game-improvement iron set built around a 360° undercut cavity and progressive tri-sole, aimed at faster ball speed, higher launch and more forgiveness on off-center strikes.",
+      "video": {
+        "videoId": "8yIJECGO-IY",
+        "title": "Callaway Quantum MAX 2026 Irons Review",
+        "channel": "AskGolfNut",
+        "url": "https://www.youtube.com/watch?v=8yIJECGO-IY",
+        "thumbnail": "https://i.ytimg.com/vi/8yIJECGO-IY/hqdefault.jpg",
+        "duration": "19:06",
+        "durationSeconds": 1146,
+        "uploadDate": "2026-01-26",
+        "viewCount": 19316,
+        "verifiedVia": "YouTube oEmbed + yt-dlp metadata on 2026-12-18"
+      }
+    },
+    {
+      "id": "hackmotion-core",
+      "name": "HackMotion Core (Wrist Sensor)",
+      "brand": "HackMotion",
+      "category": "irons",
+      "categoryName": "Irons",
+      "price": "$345",
+      "priceNote": "HackMotion Core on HackMotion.com shop, checked Dec 18, 2026",
+      "productUrl": "https://hackmotion.com/shop/",
+      "affiliateUrl": "",
+      "affiliateProgramId": "hackmotion",
+      "fallbackProgramIds": [],
+      "takeaway": "A wrist sensor that measures wrist angles in real time and gives audio or haptic feedback, helping you train the forward shaft lean and lag that produce crisp, ball-first iron contact.",
+      "video": {
+        "videoId": "b1KNWJQzNnU",
+        "title": "Rick Shiels Honest Review Of HackMotion",
+        "channel": "H.I.T GOLF",
+        "url": "https://www.youtube.com/watch?v=b1KNWJQzNnU",
+        "thumbnail": "https://i.ytimg.com/vi/b1KNWJQzNnU/hqdefault.jpg",
+        "duration": "21:01",
+        "durationSeconds": 1261,
+        "uploadDate": "2026-04-13",
+        "viewCount": 256478,
+        "verifiedVia": "YouTube oEmbed + yt-dlp metadata on 2026-12-18"
+      }
+    },
+    {
+      "id": "callaway-opus-sp-chrome-wedge",
+      "name": "Callaway Opus SP Chrome Wedge",
+      "brand": "Callaway",
+      "category": "wedges",
+      "categoryName": "Wedges",
+      "price": "$199.99",
+      "priceNote": "Per wedge on CallawayGolf.com, checked Dec 18, 2026",
+      "productUrl": "https://www.callawaygolf.com/golf-clubs/wedges/wedges-2025-opus-sp-chrome.html",
+      "affiliateUrl": "",
+      "affiliateProgramId": "callaway",
+      "fallbackProgramIds": [
+        "globalgolf",
+        "amazon"
+      ],
+      "takeaway": "Callaway's Spin Pocket wedge, offered in several loft, bounce and grind combinations, so you can match the sole to your angle of attack and the turf you play most.",
+      "video": {
+        "videoId": "CeUhqxRnDO8",
+        "title": "Callaway Opus SP Wedges 2025 Review - What You Need to Know",
+        "channel": "Golfshake.com",
+        "url": "https://www.youtube.com/watch?v=CeUhqxRnDO8",
+        "thumbnail": "https://i.ytimg.com/vi/CeUhqxRnDO8/hqdefault.jpg",
+        "duration": "17:42",
+        "durationSeconds": 1062,
+        "uploadDate": "2025-08-21",
+        "viewCount": 15761,
+        "verifiedVia": "YouTube oEmbed + yt-dlp metadata on 2026-12-18"
+      }
+    },
+    {
+      "id": "bushnell-tour-v7-shift",
+      "name": "Bushnell Tour V7 Shift Rangefinder",
+      "brand": "Bushnell Golf",
+      "category": "wedges",
+      "categoryName": "Wedges",
+      "price": "$324.99",
+      "priceNote": "Sale price on BushnellGolf.com (regular $399.99), checked Dec 18, 2026",
+      "productUrl": "https://www.bushnellgolf.com/products/tour-v7-shift",
+      "affiliateUrl": "",
+      "affiliateProgramId": "bushnell",
+      "fallbackProgramIds": [
+        "globalgolf",
+        "amazon"
+      ],
+      "takeaway": "Knowing the exact yardage is half of good wedge play. Slope-compensated distances and PinSeeker with JOLT help you pick the right wedge and commit to the number.",
+      "video": {
+        "videoId": "KjeLCX26WMI",
+        "title": "Is the Bushnell Tour V7 Shift the Best Rangefinder of 2026?",
+        "channel": "Breaking Eighty | Honest Golf Reviews",
+        "url": "https://www.youtube.com/watch?v=KjeLCX26WMI",
+        "thumbnail": "https://i.ytimg.com/vi/KjeLCX26WMI/hqdefault.jpg",
+        "duration": "14:21",
+        "durationSeconds": 861,
+        "uploadDate": "2026-03-09",
+        "viewCount": 29791,
+        "verifiedVia": "YouTube oEmbed + yt-dlp metadata on 2026-12-18"
+      }
+    },
+    {
+      "id": "perfect-practice-putting-mat",
+      "name": "Perfect Practice Putting Mat",
+      "brand": "Perfect Practice",
+      "category": "putting",
+      "categoryName": "Putting",
+      "price": "$124.99",
+      "priceNote": "PerfectPractice.com price, checked Dec 18, 2026",
+      "productUrl": "https://perfectpractice.com/products/putting-mat-1",
+      "affiliateUrl": "",
+      "affiliateProgramId": "amazon",
+      "fallbackProgramIds": [],
+      "takeaway": "An indoor putting mat with alignment markings, distance guides and automatic ball return, so you can groove start line and pace with lots of repeatable reps at home.",
+      "video": {
+        "videoId": "ZMCnvexvoj0",
+        "title": "Perfect Practice Putting Mat Review | Dustin Johnson Approved!",
+        "channel": "Golf Ascending",
+        "url": "https://www.youtube.com/watch?v=ZMCnvexvoj0",
+        "thumbnail": "https://i.ytimg.com/vi/ZMCnvexvoj0/hqdefault.jpg",
+        "duration": "12:21",
+        "durationSeconds": 741,
+        "uploadDate": "2020-08-06",
+        "viewCount": 58707,
+        "verifiedVia": "YouTube oEmbed + yt-dlp metadata on 2026-12-18"
+      }
+    },
+    {
+      "id": "lab-golf-df3-stock",
+      "name": "L.A.B. Golf DF3 Stock Putter",
+      "brand": "L.A.B. Golf",
+      "category": "putting",
+      "categoryName": "Putting",
+      "price": "$399.00",
+      "priceNote": "LABGolf.com price, checked Dec 18, 2026",
+      "productUrl": "https://labgolf.com/products/df3-stock",
+      "affiliateUrl": "",
+      "affiliateProgramId": "amazon",
+      "fallbackProgramIds": [],
+      "takeaway": "A lie-angle-balanced, zero-torque mallet designed to resist twisting through the stroke, which can help golfers who fight a putter face that opens or closes.",
+      "video": {
+        "videoId": "3KmPf9D0T3Q",
+        "title": "The L.A.B. DF3 Putter is a Golf Cheat Code.",
+        "channel": "Breaking Eighty | Honest Golf Reviews",
+        "url": "https://www.youtube.com/watch?v=3KmPf9D0T3Q",
+        "thumbnail": "https://i.ytimg.com/vi/3KmPf9D0T3Q/hqdefault.jpg",
+        "duration": "9:34",
+        "durationSeconds": 574,
+        "uploadDate": "2024-10-10",
+        "viewCount": 242724,
+        "verifiedVia": "YouTube oEmbed + yt-dlp metadata on 2026-12-18"
+      }
+    },
+    {
+      "id": "superspeed-speed-sticks-pro",
+      "name": "SuperSpeed Golf Speed Sticks PRO",
+      "brand": "SuperSpeed Golf",
+      "category": "training-aids",
+      "categoryName": "Training Aids",
+      "price": "$169.99",
+      "priceNote": "Sale price on SuperSpeedGolf.com (regular $199.98), checked Dec 18, 2026",
+      "productUrl": "https://superspeedgolf.com/products/golf-speed-sticks-pro",
+      "affiliateUrl": "",
+      "affiliateProgramId": "superspeed",
+      "fallbackProgramIds": [
+        "amazon"
+      ],
+      "takeaway": "Three weighted swing-speed sticks plus guided app protocols for overspeed training in short sessions, a structured way to work on clubhead speed and distance.",
+      "video": {
+        "videoId": "Bjns3eFu1P0",
+        "title": "3 Months SuperSpeed Golf training - what to really expect",
+        "channel": "Jon Perkins Golf",
+        "url": "https://www.youtube.com/watch?v=Bjns3eFu1P0",
+        "thumbnail": "https://i.ytimg.com/vi/Bjns3eFu1P0/hqdefault.jpg",
+        "duration": "6:29",
+        "durationSeconds": 389,
+        "uploadDate": "2021-11-29",
+        "viewCount": 148898,
+        "verifiedVia": "YouTube oEmbed + yt-dlp metadata on 2026-12-18"
+      }
+    },
+    {
+      "id": "the-stack-system",
+      "name": "TheStack Swing Speed Trainer",
+      "brand": "The Stack System",
+      "category": "training-aids",
+      "categoryName": "Training Aids",
+      "price": "$299.00",
+      "priceNote": "TheStackSystem.com price, checked Dec 18, 2026",
+      "productUrl": "https://www.thestacksystem.com/products/thestack-adult-training-hardware",
+      "affiliateUrl": "",
+      "affiliateProgramId": "stack",
+      "fallbackProgramIds": [
+        "amazon"
+      ],
+      "takeaway": "A speed-training club paired with an app that builds personalized programs and tracks progress, useful if you want data-driven speed sessions rather than a fixed routine.",
+      "video": {
+        "videoId": "ldtChaXNKE4",
+        "title": "THE STACK SYSTEM - SWING SPEED TRAINER",
+        "channel": "Fully Equipped",
+        "url": "https://www.youtube.com/watch?v=ldtChaXNKE4",
+        "thumbnail": "https://i.ytimg.com/vi/ldtChaXNKE4/hqdefault.jpg",
+        "duration": "3:03",
+        "durationSeconds": 183,
+        "uploadDate": "2023-06-15",
+        "viewCount": 95569,
+        "verifiedVia": "YouTube oEmbed + yt-dlp metadata on 2026-12-18"
+      }
+    }
+  ]
+}

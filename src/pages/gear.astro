@@ -1,0 +1,197 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import GearCard from "../components/GearCard.astro";
+import AdSlot from "../components/AdSlot.astro";
+import { CATEGORIES } from "../data/site";
+import { gearProducts, gearDataset, toIsoDuration } from "../data/gear";
+
+const siteOrigin = Astro.site?.origin ?? "https://strikeschoolgolf.com";
+const pageUrl = new URL("/gear", siteOrigin).toString();
+const title = "Recommended Golf Gear & Training Aids | Strike School Golf";
+const description =
+  "Hand-picked golf gear and training aids for Driver, Irons, Wedges, Putting, and Training Aids, each paired with an in-depth YouTube review so you can see it in action before you buy.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteOrigin },
+      { "@type": "ListItem", position: 2, name: "Gear", item: pageUrl },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Recommended Golf Gear & Training Aids",
+    description,
+    url: pageUrl,
+    numberOfItems: gearProducts.length,
+    itemListElement: gearProducts.map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "Product",
+        name: p.name,
+        brand: { "@type": "Brand", name: p.brand },
+        category: p.categoryName,
+        description: p.takeaway,
+        url: p.productUrl,
+        image: p.video.thumbnail,
+        subjectOf: {
+          "@type": "VideoObject",
+          name: p.video.title,
+          thumbnailUrl: p.video.thumbnail,
+          uploadDate: p.video.uploadDate,
+          duration: toIsoDuration(p.video.durationSeconds),
+          embedUrl: "https://www.youtube-nocookie.com/embed/" + p.video.videoId,
+          contentUrl: p.video.url,
+          author: { "@type": "Organization", name: p.video.channel },
+        },
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/gear" activeSlug="gear" jsonLd={jsonLd}>
+  <!-- Header -->
+  <section class="border-b border-rule bg-cream/65">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-12">
+      <nav aria-label="Breadcrumb" class="text-xs font-medium text-muted">
+        <a href="/" class="hover:text-pine">Home</a>
+        <span class="mx-2 text-rule">/</span>
+        <span class="text-pine">Gear</span>
+      </nav>
+
+      <div class="mt-4 max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-widest text-gold">
+          Gear &amp; Training Aids
+        </p>
+        <h1 class="mt-1 font-display text-3xl font-semibold text-pine sm:text-4xl">
+          Recommended Golf Gear &amp; Training Aids
+        </h1>
+        <p class="mt-3 text-base leading-relaxed text-charcoal/85">
+          Practice tools, tech, and clubs that pair naturally with the lessons on Strike School Golf.
+          Each pick is matched to one of our five instruction categories and comes with an in-depth
+          YouTube review or demo, so you can see how it works before deciding.
+        </p>
+      </div>
+
+      <!-- FTC disclosure -->
+      <div class="mt-6 flex gap-3 rounded-xl border border-gold/40 bg-gold-soft/70 px-4 py-3 text-sm leading-relaxed text-charcoal/85" role="note" aria-label="Affiliate disclosure">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mt-0.5 h-5 w-5 shrink-0 text-pine" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path stroke-linecap="round" d="M12 11v5M12 8h.01" />
+        </svg>
+        <p>
+          <strong class="font-semibold text-pine">Affiliate disclosure:</strong> Some links on this page may earn
+          Strike School Golf a commission at no extra cost to you. Commissions never influence our video rankings,
+          which are based only on verified views, likes, and engagement. Prices are shown as listed by the retailer
+          on the date checked and may change.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <!-- Category filters -->
+    <div class="mt-8 flex flex-wrap items-center gap-2" role="group" aria-label="Filter gear by category">
+      <button type="button" class="gear-filter rounded-full border border-pine bg-pine px-4 py-1.5 text-sm font-medium text-ivory transition-colors" data-filter="all" aria-pressed="true">
+        All
+      </button>
+      {
+        CATEGORIES.map((c) => (
+          <button
+            type="button"
+            class="gear-filter rounded-full border border-rule bg-white px-4 py-1.5 text-sm font-medium text-charcoal/85 transition-colors hover:border-pine hover:text-pine"
+            data-filter={c.slug}
+            aria-pressed="false"
+          >
+            {c.name}
+          </button>
+        ))
+      }
+    </div>
+    <p id="gear-filter-status" class="sr-only" aria-live="polite"></p>
+
+    <div id="gear-grid" class="mt-6 grid gap-6 md:grid-cols-2">
+      {gearProducts.map((p) => <GearCard product={p} headingLevel="h2" />)}
+    </div>
+
+    <AdSlot format="horizontal" minHeight="90px" label="Advertisement" />
+
+    <!-- How we picked -->
+    <section class="mt-12 rounded-2xl border border-rule bg-white p-6 sm:p-8">
+      <p class="text-xs font-semibold uppercase tracking-widest text-gold">Our Approach</p>
+      <h2 class="mt-1 font-display text-2xl font-semibold text-pine">How we chose this gear</h2>
+      <div class="mt-4 grid gap-5 text-sm leading-relaxed text-charcoal/85 md:grid-cols-3">
+        <div>
+          <h3 class="font-display text-base font-semibold text-charcoal">Matched to the lessons</h3>
+          <p class="mt-1.5 text-muted">Each product supports a skill covered in one of our five categories: driving, iron contact, wedge play, putting, or structured practice.</p>
+        </div>
+        <div>
+          <h3 class="font-display text-base font-semibold text-charcoal">See it in action</h3>
+          <p class="mt-1.5 text-muted">Every product is paired with a review or demo from an established golf YouTube channel, embedded with privacy-enhanced playback.</p>
+        </div>
+        <div>
+          <h3 class="font-display text-base font-semibold text-charcoal">Direct from the source</h3>
+          <p class="mt-1.5 text-muted">Product buttons go straight to the brand or retailer's own product page, where you can confirm current pricing and availability.</p>
+        </div>
+      </div>
+      <p class="mt-6 border-t border-rule pt-4 text-xs text-muted">
+        Product details and prices checked {gearDataset.updated_at.replace(" America/New_York", "")}. Product names and videos belong to their respective owners.
+      </p>
+    </section>
+
+    <!-- Lessons cross-link -->
+    <section class="mt-12">
+      <h2 class="font-display text-xl font-semibold text-pine">Pair your gear with the top lessons</h2>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        {
+          CATEGORIES.map((c) => (
+            <a href={"/" + c.slug} class="editorial-card p-4 flex flex-col justify-between group">
+              <h3 class="font-display text-base font-semibold text-pine group-hover:text-pine-light">Top 25 {c.name}</h3>
+              <span class="mt-3 text-xs font-semibold text-pine">View list &rarr;</span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var buttons = Array.prototype.slice.call(document.querySelectorAll(".gear-filter"));
+      var cards = Array.prototype.slice.call(document.querySelectorAll("#gear-grid .gear-card"));
+      var status = document.getElementById("gear-filter-status");
+      var active = ["border-pine", "bg-pine", "text-ivory"];
+      var idle = ["border-rule", "bg-white", "text-charcoal/85"];
+      function apply(filter, updateHash) {
+        var shown = 0;
+        cards.forEach(function (card) {
+          var match = filter === "all" || card.getAttribute("data-category") === filter;
+          card.classList.toggle("hidden", !match);
+          if (match) shown++;
+        });
+        buttons.forEach(function (b) {
+          var on = b.getAttribute("data-filter") === filter;
+          b.setAttribute("aria-pressed", String(on));
+          active.forEach(function (c) { b.classList.toggle(c, on); });
+          idle.forEach(function (c) { b.classList.toggle(c, !on); });
+        });
+        if (status) status.textContent = shown + " products shown";
+        if (updateHash && history.replaceState) {
+          history.replaceState(null, "", filter === "all" ? location.pathname : "#" + filter);
+        }
+      }
+      buttons.forEach(function (b) {
+        b.addEventListener("click", function () { apply(b.getAttribute("data-filter"), true); });
+      });
+      var initial = (location.hash || "").replace("#", "");
+      if (initial && buttons.some(function (b) { return b.getAttribute("data-filter") === initial; })) {
+        apply(initial, false);
+      }
+    })();
+  </script>
+</BaseLayout>
