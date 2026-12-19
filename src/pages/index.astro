@@ -26,14 +26,6 @@ const categorySummaries = CATEGORIES.map((cat) => {
 const jsonLd = [
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "Strike School Golf",
-    url: siteOrigin,
-    description:
-      "The top 125 YouTube golf instruction videos across Driver, Irons, Wedges, Putting, and Training Aids—ranked by verified Blended Score of views, likes, and engagement.",
-  },
-  {
-    "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Strike School Golf Categories",
     itemListElement: CATEGORIES.map((cat, idx) => ({

@@ -1,0 +1,43 @@
+# Strike School Golf
+
+> Strike School Golf (https://strikeschoolgolf.com) is an independent, data-driven directory of the top 125 YouTube golf instruction videos: the top 25 lessons in each of five categories (Driver, Irons, Wedges, Putting, and Training Aids). Every video is ranked within its category by a transparent Blended Score (0-100) built from verified YouTube views, likes, and like-to-view engagement. Rankings are refreshed every Monday and are never influenced by ads, affiliate links, or sponsors.
+
+## How the rankings work (Blended Score)
+
+Blended Score = 100 x (0.50 x V + 0.25 x L + 0.25 x R)
+
+- V: min-max normalized natural log of view count, across the 25 videos in the same category (50% weight). Log scaling keeps one very old viral upload from dominating.
+- L: min-max normalized natural log of like count (25% weight).
+- R: min-max normalized like-to-view ratio, likes divided by views (25% weight).
+- Normalization is within each category, so scores compare videos inside a category, not across categories.
+- If YouTube does not report a like count, the score uses only the available signals (views weight renormalized); no like counts are estimated. Ties are broken by view count. Comment counts are not used.
+- All embedded videos are served through official YouTube privacy-enhanced embeds and credited and linked to their original creators. Written summaries and FAQs are original syntheses.
+
+Details: [Ranking Methodology](https://strikeschoolgolf.com/methodology)
+
+## Ranked categories (Top 25 each)
+
+- [Driver](https://strikeschoolgolf.com/driver): Top 25 YouTube driver lessons on fixing a slice, distance, launch, and a repeatable tee shot.
+- [Irons](https://strikeschoolgolf.com/irons): Top 25 YouTube iron lessons on ball-first contact, compression, low-point control, and curing fat shots.
+- [Wedges](https://strikeschoolgolf.com/wedges): Top 25 YouTube wedge and short-game lessons on chipping, pitching, distance wedges, and bunkers.
+- [Putting](https://strikeschoolgolf.com/putting): Top 25 YouTube putting lessons on start line, green reading, tempo, and lag speed.
+- [Training Aids](https://strikeschoolgolf.com/training-aids): Top 25 YouTube training aid reviews and drill lessons (alignment sticks, impact bags, swing trainers, putting mirrors).
+
+## Quick answers
+
+- [Golf Instruction FAQ](https://strikeschoolgolf.com/faq): Plain-language answers on fixing a driver slice, ball-first iron contact, chipping vs. pitching, putting fundamentals, choosing training aids, and how the rankings work.
+- How do I stop slicing my driver? A slice happens when the clubface is open relative to the swing path, often from an over-the-top move. Learn to return the face square, approach from the inside, and use a short pre-shot routine. See the Driver rankings.
+- How do I stop hitting behind the ball with irons? Check setup first: ball position, weight on the trail foot, and posture. Practice brushing the turf on the target side of a line placed just ahead of the ball. See the Irons rankings.
+- How do I improve my putting? Focus on start line and speed: aim the putter face at a spot on your start line, rock the shoulders with quiet wrists, and change stroke length rather than effort. See the Putting rankings.
+
+## Gear
+
+- [Recommended Golf Gear & Training Aids](https://strikeschoolgolf.com/gear): Ten hand-picked products across the five categories, each paired with a YouTube review video, including Garmin Approach R10, Rapsodo MLM2PRO, Callaway Quantum Max Irons, HackMotion Core, Callaway Opus SP Wedge, Bushnell Tour V7 Shift, Perfect Practice Putting Mat, L.A.B. Golf DF3, SuperSpeed Speed Sticks PRO, and TheStack. Some links are affiliate links; commissions never affect rankings.
+
+## About
+
+- [About Strike School Golf](https://strikeschoolgolf.com/about)
+- [Advertise & Sponsor](https://strikeschoolgolf.com/advertise)
+- [Privacy Policy](https://strikeschoolgolf.com/privacy-policy)
+- X (Twitter): [@StrikeSchlGolf](https://x.com/StrikeSchlGolf)
+- [Sitemap](https://strikeschoolgolf.com/sitemap-index.xml)

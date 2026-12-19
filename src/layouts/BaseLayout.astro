@@ -23,6 +23,37 @@ const canonicalUrl = new URL(canonicalPath, siteOrigin).toString();
 const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT || "ca-pub-9862238500252710";
 
 const ldList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+
+// Sitewide brand entity graph so search and AI answer engines can connect
+// Strike School Golf to its official X account on every page.
+const siteGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": siteOrigin + "/#organization",
+      name: "Strike School Golf",
+      url: siteOrigin + "/",
+      logo: {
+        "@type": "ImageObject",
+        url: siteOrigin + "/favicon.svg",
+      },
+      description:
+        "Independent directory of the top 125 YouTube golf instruction videos across Driver, Irons, Wedges, Putting, and Training Aids, ranked by a transparent Blended Score of verified views, likes, and engagement.",
+      sameAs: ["https://x.com/StrikeSchlGolf"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": siteOrigin + "/#website",
+      name: "Strike School Golf",
+      url: siteOrigin + "/",
+      description:
+        "The top 125 YouTube golf instruction videos across Driver, Irons, Wedges, Putting, and Training Aids—ranked by verified Blended Score of views, likes, and engagement.",
+      publisher: { "@id": siteOrigin + "/#organization" },
+      inLanguage: "en-US",
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -65,6 +96,7 @@ const ldList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       )
     }
 
+    <script type="application/ld+json" set:html={JSON.stringify(siteGraph)} />
     {
       ldList.map((schema) => (
         <script type="application/ld+json" set:html={JSON.stringify(schema)} />

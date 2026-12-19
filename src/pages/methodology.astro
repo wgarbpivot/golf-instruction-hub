@@ -34,6 +34,30 @@ const comparisonRows = [
     shift: "Unchanged at #1",
   },
 ];
+const siteOrigin = Astro.site?.origin ?? "https://strikeschoolgolf.com";
+const pageUrl = new URL("/methodology", siteOrigin).toString();
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteOrigin },
+      { "@type": "ListItem", position: 2, name: "Blended Score Methodology", item: pageUrl },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": pageUrl,
+    url: pageUrl,
+    name: "Ranking Methodology — How Our Blended Score Works",
+    description:
+      "Strike School Golf ranks each category's Top 25 YouTube golf lessons by Blended Score = 100 x (0.50 x V + 0.25 x L + 0.25 x R), where V is min-max normalized ln(views), L is min-max normalized ln(likes), and R is the min-max normalized like-to-view ratio, all normalized within the category.",
+    isPartOf: { "@id": siteOrigin + "/#website" },
+    publisher: { "@id": siteOrigin + "/#organization" },
+    dateModified: dataset.ranking_updated_at.split(" ")[0],
+  },
+];
 ---
 
 <BaseLayout
@@ -41,6 +65,7 @@ const comparisonRows = [
   description="Transparent breakdown of the Strike School Golf Blended Score formula (50% log-scaled views, 25% log-scaled likes, 25% engagement ratio), data verification, and weekly refresh cadence."
   canonicalPath="/methodology"
   activeSlug="methodology"
+  jsonLd={jsonLd}
 >
   <section class="border-b border-rule bg-cream/65">
     <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6">

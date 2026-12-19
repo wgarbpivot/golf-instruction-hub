@@ -3,7 +3,17 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import AdSlot from "../components/AdSlot.astro";
 import { SITE_FAQS } from "../data/site";
 
-const jsonLd = {
+const siteOrigin = Astro.site?.origin ?? "https://strikeschoolgolf.com";
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteOrigin },
+      { "@type": "ListItem", position: 2, name: "Golf Instruction FAQ", item: new URL("/faq", siteOrigin).toString() },
+    ],
+  },
+  {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   mainEntity: SITE_FAQS.map((item) => ({
@@ -14,7 +24,8 @@ const jsonLd = {
       text: item.a,
     },
   })),
-};
+  },
+];
 ---
 
 <BaseLayout
