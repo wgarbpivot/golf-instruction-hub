@@ -23,10 +23,14 @@ Details: [Ranking Methodology](https://strikeschoolgolf.com/methodology)
 - [Putting](https://strikeschoolgolf.com/putting): Top 25 YouTube putting lessons on start line, green reading, tempo, and lag speed.
 - [Training Aids](https://strikeschoolgolf.com/training-aids): Top 25 YouTube training aid reviews and drill lessons (alignment sticks, impact bags, swing trainers, putting mirrors).
 
+## Guides
+
+- [Fix My Slice](https://strikeschoolgolf.com/fix-my-slice): Curated step-by-step guide to curing a driver slice with five hand-picked lessons (with "watch this if" notes and takeaways), FAQs, and matched training gear.
+
 ## Quick answers
 
 - [Golf Instruction FAQ](https://strikeschoolgolf.com/faq): Plain-language answers on fixing a driver slice, ball-first iron contact, chipping vs. pitching, putting fundamentals, choosing training aids, and how the rankings work.
-- How do I stop slicing my driver? A slice happens when the clubface is open relative to the swing path, often from an over-the-top move. Learn to return the face square, approach from the inside, and use a short pre-shot routine. See the Driver rankings.
+- How do I stop slicing my driver? A slice happens when the clubface is open relative to the swing path, often from an over-the-top move. Learn to return the face square, approach from the inside, and use a short pre-shot routine. See the [Fix My Slice](https://strikeschoolgolf.com/fix-my-slice) guide and the Driver rankings.
 - How do I stop hitting behind the ball with irons? Check setup first: ball position, weight on the trail foot, and posture. Practice brushing the turf on the target side of a line placed just ahead of the ball. See the Irons rankings.
 - How do I improve my putting? Focus on start line and speed: aim the putter face at a spot on your start line, rock the shoulders with quiet wrists, and change stroke length rather than effort. See the Putting rankings.
 
@@ -37,6 +41,7 @@ Details: [Ranking Methodology](https://strikeschoolgolf.com/methodology)
 ## About
 
 - [About Strike School Golf](https://strikeschoolgolf.com/about)
+- Contact: hello@strikeschoolgolf.com
 - [Advertise & Sponsor](https://strikeschoolgolf.com/advertise)
 - [Privacy Policy](https://strikeschoolgolf.com/privacy-policy)
 - X (Twitter): [@StrikeSchlGolf](https://x.com/StrikeSchlGolf)
