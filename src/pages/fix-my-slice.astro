@@ -1,0 +1,314 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import LiteYouTube from "../components/LiteYouTube.astro";
+import GearCard from "../components/GearCard.astro";
+import NewsletterSignup from "../components/NewsletterSignup.astro";
+import AdSlot from "../components/AdSlot.astro";
+import { getAllVideos, formatCompactNumber, toIsoDuration } from "../data/site";
+import { gearProducts } from "../data/gear";
+
+const siteOrigin = Astro.site?.origin ?? "https://strikeschoolgolf.com";
+const pageUrl = new URL("/fix-my-slice", siteOrigin).toString();
+
+// Hand-picked from the ranked dataset, each with our own "watch this if" note.
+const PICKS: { id: string; watchIf: string; takeaway: string }[] = [
+  {
+    id: "k_t6NJHEqXM",
+    watchIf: "Your ball starts straight or right and keeps curving right.",
+    takeaway: "Starts where most slices start: an open clubface. Fix the face before you touch your path.",
+  },
+  {
+    id: "xG66WXfnCTg",
+    watchIf: "You want the full checklist in one sitting.",
+    takeaway: "The most-watched slice lesson on YouTube. Five fixes, from grip to path, in about eight minutes.",
+  },
+  {
+    id: "miXs_Oj_BzM",
+    watchIf: "You hit irons fine but the driver goes right.",
+    takeaway: "Explains why the driver exaggerates a slice more than any other club, and how to adjust.",
+  },
+  {
+    id: "T7HRR1SDqjo",
+    watchIf: "You only have four minutes.",
+    takeaway: "Butch Harmon and Rickie Fowler, short and to the point. A good refresher before a round.",
+  },
+  {
+    id: "HxK8c_PJCs4",
+    watchIf: "You want drills you can do with $10 of alignment sticks.",
+    takeaway: "Several of these setups are perfect for training an in-to-out path at the range.",
+  },
+];
+
+const all = getAllVideos();
+const picks = PICKS.map((p) => {
+  const v = all.find((x) => x.video_id === p.id);
+  return v ? { ...p, v } : null;
+}).filter((x): x is NonNullable<typeof x> => x !== null);
+
+const gear = ["hackmotion-core", "garmin-approach-r10"]
+  .map((id) => gearProducts.find((g) => g.id === id))
+  .filter((g): g is NonNullable<typeof g> => Boolean(g));
+
+const FAQS = [
+  {
+    q: "What causes a slice?",
+    a: "A slice happens when the clubface is open compared with the path the club is swinging on at impact. That mismatch puts left-to-right sidespin on the ball (for a right-handed golfer). The bigger the gap between face and path, the bigger the curve.",
+  },
+  {
+    q: "Should I fix my grip or my swing path first?",
+    a: "Usually the face first. A weak grip or an open face at impact is the most common root cause, and many golfers swing over the top because their body is trying to stop the ball from going right. Once the face is under control, path changes stick much more easily.",
+  },
+  {
+    q: "Why do I slice my driver but not my irons?",
+    a: "The driver has the least loft and the longest shaft in the bag. Less loft means more sidespin shows up as curve, and the longer shaft gives the face more time to stay open. The ball is also played farther forward, which can pull your shoulders open at address.",
+  },
+  {
+    q: "Can a training aid fix a slice?",
+    a: "It can speed things up if it gives you clear feedback on one thing. A wrist sensor shows whether the face is closing through impact, a launch monitor shows face-to-path numbers, and alignment sticks are a cheap way to check aim and train an inside path.",
+  },
+  {
+    q: "How long does it take to fix a slice?",
+    a: "Most golfers see straighter shots in the first session once the face is squared up. Making it hold on the course usually takes a few weeks of short, regular practice. Alternate drill swings with normal swings so the new feel carries over.",
+  },
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteOrigin },
+      { "@type": "ListItem", position: 2, name: "Driver", item: siteOrigin + "/driver" },
+      { "@type": "ListItem", position: 3, name: "Fix My Slice", item: pageUrl },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Best YouTube lessons to fix a golf slice",
+    itemListElement: picks.map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "VideoObject",
+        name: p.v.title,
+        description: p.takeaway,
+        thumbnailUrl: "https://i.ytimg.com/vi/" + p.v.video_id + "/hqdefault.jpg",
+        uploadDate: p.v.upload_date,
+        duration: toIsoDuration(p.v.duration_seconds),
+        embedUrl: "https://www.youtube-nocookie.com/embed/" + p.v.video_id,
+      },
+    })),
+  },
+];
+
+const PLAN = [
+  {
+    time: "5 min",
+    title: "Check grip and aim",
+    steps: [
+      "Lead hand: rotate it until you can see two to three knuckles at address. A weak grip is the most common hidden cause of an open face.",
+      "Lay one alignment stick (or a club) along your toes, pointing parallel left of the target. Most slicers aim left without knowing it.",
+      "Driver ball position: just inside your lead heel, with your shoulders square to the stick, not open.",
+    ],
+  },
+  {
+    time: "10 min",
+    title: "Square the face (8-iron, half swings)",
+    steps: [
+      "Hip-high to hip-high swings at 60% speed. Goal: a ball that starts at the target or slightly right and does not curve right.",
+      "Feel the back of your lead hand turn toward the ground through impact, as if you were closing a door.",
+      "If the ball now hooks left, good. That means the face is closing. Dial it back until it flies straight.",
+    ],
+  },
+  {
+    time: "10 min",
+    title: "Swing from the inside",
+    steps: [
+      "Place a headcover about six inches outside and slightly behind the ball. Miss it on the way down.",
+      "Feel your trail elbow stay in front of your trail hip as you start down, and swing out toward right field.",
+      "Hit five balls with the headcover, then five without it. Repeat.",
+    ],
+  },
+  {
+    time: "5 min",
+    title: "Take it to the driver",
+    steps: [
+      "Tee it high enough that half the ball sits above the crown.",
+      "70% swings only. Alternate one rehearsal swing with the feel, then one real shot.",
+      "Finish with three drives using your full pre-shot routine, like you would on the first tee.",
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="How to Fix Your Slice: 5 Best Free Lessons + a 30-Minute Range Plan | Strike School Golf"
+  description="Why golfers slice, how to tell which slice you have, the 5 best free YouTube lessons to fix it, and a 30-minute range plan that works with any club."
+  canonicalPath="/fix-my-slice"
+  jsonLd={jsonLd}
+  activeSlug="driver"
+>
+  <section class="border-b border-rule bg-cream/65">
+    <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:py-12">
+      <nav aria-label="Breadcrumb" class="text-xs text-muted">
+        <a href="/" class="hover:text-pine">Home</a> <span aria-hidden="true">/</span>
+        <a href="/driver" class="hover:text-pine">Driver</a> <span aria-hidden="true">/</span>
+        <span class="text-charcoal/80">Fix My Slice</span>
+      </nav>
+      <p class="mt-4 text-xs font-semibold uppercase tracking-widest text-gold">Fault Fixer</p>
+      <h1 class="mt-1 font-display text-3xl font-semibold text-pine sm:text-4xl">
+        How to Fix Your Slice
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-muted">
+        The slice is the most common miss in golf. Here's what actually causes it, how to tell which kind you have, the five free lessons worth your time, and a 30-minute range plan to put it all together.
+      </p>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 space-y-10">
+    <!-- Quick answer -->
+    <section class="rounded-2xl border border-gold/40 bg-white p-6 sm:p-8">
+      <h2 class="font-display text-2xl font-semibold text-pine">The short answer</h2>
+      <p class="mt-3 text-sm leading-relaxed text-charcoal/85">
+        A slice happens when your <strong>clubface is open compared with your swing path</strong> at impact. For most golfers the fix starts with the face (grip and release), then the path (swinging from the inside instead of over the top). Fix them in that order and the new swing tends to stick.
+      </p>
+    </section>
+
+    <!-- Diagnose -->
+    <section>
+      <h2 class="font-display text-2xl font-semibold text-pine">First, which slice do you have?</h2>
+      <p class="mt-2 text-sm leading-relaxed text-muted">
+        Watch where the ball <em>starts</em>. The face mostly sets the starting direction; the difference between face and path sets the curve.
+      </p>
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        <div class="editorial-card p-5">
+          <p class="text-xs font-semibold uppercase tracking-wider text-gold">Pull slice</p>
+          <h3 class="mt-1 font-display text-lg font-semibold text-pine">Starts left, curves right</h3>
+          <p class="mt-2 text-sm leading-relaxed text-charcoal/85">
+            Your path is coming over the top (out to in). The face may be square to the target but it's open to that path. <strong>Spend more time on the path drill</strong> in the plan below.
+          </p>
+        </div>
+        <div class="editorial-card p-5">
+          <p class="text-xs font-semibold uppercase tracking-wider text-gold">Push or straight slice</p>
+          <h3 class="mt-1 font-display text-lg font-semibold text-pine">Starts straight or right, keeps curving right</h3>
+          <p class="mt-2 text-sm leading-relaxed text-charcoal/85">
+            The face is open to the target at impact. This is a grip and release problem. <strong>Spend more time on the face drill</strong> in the plan below.
+          </p>
+        </div>
+      </div>
+      <p class="mt-3 text-xs text-muted">Left-handed? Flip every direction on this page.</p>
+    </section>
+
+    <AdSlot format="horizontal" minHeight="90px" />
+
+    <!-- Best lessons -->
+    <section>
+      <h2 class="font-display text-2xl font-semibold text-pine">The 5 best free lessons for fixing a slice</h2>
+      <p class="mt-2 text-sm leading-relaxed text-muted">
+        Picked from our <a href="/driver" class="font-medium text-pine underline">Top 25 Driver</a> and <a href="/training-aids" class="font-medium text-pine underline">Training Aids</a> rankings, in the order we'd watch them.
+      </p>
+      <ol class="mt-6 space-y-8">
+        {
+          picks.map((p, i) => (
+            <li class="editorial-card overflow-hidden">
+              <div class="p-4 sm:p-5">
+                <LiteYouTube videoId={p.v.video_id} title={p.v.title} duration={p.v.duration} />
+              </div>
+              <div class="px-5 pb-5 sm:px-6 sm:pb-6">
+                <p class="text-xs font-semibold uppercase tracking-wider text-gold">
+                  #{i + 1} &middot; {p.v.channel} &middot; {formatCompactNumber(p.v.view_count)} views
+                </p>
+                <h3 class="mt-1 font-display text-lg font-semibold text-pine">{p.v.title}</h3>
+                <p class="mt-2 text-sm text-charcoal/85">
+                  <strong>Watch this if:</strong> {p.watchIf}
+                </p>
+                <p class="mt-1 text-sm text-charcoal/85">{p.takeaway}</p>
+                <a href={p.v.url} target="_blank" rel="noopener noreferrer" class="mt-3 inline-block text-xs font-semibold text-pine underline decoration-gold underline-offset-4">
+                  Watch on YouTube &rarr;
+                </a>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <!-- Range plan -->
+    <section id="range-plan" class="scroll-mt-20 rounded-2xl border border-rule bg-white p-6 sm:p-8">
+      <p class="text-xs font-semibold uppercase tracking-widest text-gold">Take this to the range</p>
+      <h2 class="mt-1 font-display text-2xl font-semibold text-pine">Your 30-minute slice-fix session</h2>
+      <p class="mt-2 text-sm leading-relaxed text-muted">
+        About 40 balls. Bring two alignment sticks or a spare club and a headcover.
+      </p>
+      <ol class="mt-6 space-y-6">
+        {
+          PLAN.map((block, i) => (
+            <li class="flex gap-4">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-pine font-display text-sm font-semibold text-gold">
+                {i + 1}
+              </span>
+              <div>
+                <h3 class="font-display text-lg font-semibold text-pine">
+                  {block.title} <span class="ml-1 text-xs font-sans font-medium text-muted">({block.time})</span>
+                </h3>
+                <ul class="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-charcoal/85">
+                  {block.steps.map((s) => <li>{s}</li>)}
+                </ul>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <!-- Gear -->
+    {
+      gear.length > 0 && (
+        <section>
+          <h2 class="font-display text-2xl font-semibold text-pine">Tools that speed it up</h2>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            You don't need anything beyond alignment sticks. But if you want instant feedback, these two measure exactly what causes a slice: a wrist sensor shows whether your face is closing, and a launch monitor shows your face-to-path numbers on every swing.
+          </p>
+          <div class="mt-6 grid gap-6 sm:grid-cols-2">
+            {gear.map((g) => <GearCard product={g} />)}
+          </div>
+        </section>
+      )
+    }
+
+    <!-- FAQ -->
+    <section>
+      <h2 class="font-display text-2xl font-semibold text-pine">Slice questions</h2>
+      <div class="mt-4 space-y-3">
+        {
+          FAQS.map((f) => (
+            <details class="editorial-card group p-5">
+              <summary class="cursor-pointer list-none font-display text-base font-semibold text-pine">
+                {f.q}
+              </summary>
+              <p class="mt-2 text-sm leading-relaxed text-charcoal/85">{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <NewsletterSignup heading="Get one drill a week" />
+
+    <section class="rounded-2xl border border-rule bg-cream/80 p-6 text-sm">
+      <p class="text-charcoal/85">
+        Still fighting the driver? See all <a href="/driver" class="font-semibold text-pine underline">25 top-ranked driver lessons</a>, sorted by our Blended Score.
+      </p>
+    </section>
+  </div>
+</BaseLayout>
