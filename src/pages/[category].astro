@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import CategoryRankings from "../components/CategoryRankings.astro";
 import AdSlot from "../components/AdSlot.astro";
 import RecommendedGear from "../components/RecommendedGear.astro";
+import NewsletterSignup from "../components/NewsletterSignup.astro";
 import {
   CATEGORIES,
   type CategoryMeta,
@@ -187,6 +188,11 @@ const jsonLd = [
 
     <!-- Recommended Gear for this category -->
     <RecommendedGear slug={meta.slug} categoryName={meta.name} />
+
+    <NewsletterSignup
+      className="mt-10"
+      heading={"Get a " + meta.name + " Drill Every Week"}
+    />
 
     <!-- Other Categories -->
     <section class="mt-12">

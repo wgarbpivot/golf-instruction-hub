@@ -447,3 +447,19 @@ export function toIsoDuration(seconds: number): string {
   out += s + "S";
   return out;
 }
+
+/* ---------- Contact & newsletter settings ----------
+ * Set these in Vercel → Project → Settings → Environment Variables.
+ * PUBLIC_CONTACT_EMAIL: the inbox for readers and sponsors (set up forwarding first).
+ * PUBLIC_NEWSLETTER_FORM_ACTION: the form "action" URL from your email provider
+ *   (e.g. Kit/ConvertKit, Buttondown, MailerLite). Leave empty to hide the signup box.
+ * PUBLIC_NEWSLETTER_EMAIL_FIELD: the email input's name the provider expects
+ *   ("email" for Buttondown/MailerLite, "email_address" for Kit).
+ */
+export const CONTACT_EMAIL: string =
+  import.meta.env.PUBLIC_CONTACT_EMAIL || "hello@strikeschoolgolf.com";
+export const NEWSLETTER_FORM_ACTION: string = import.meta.env.PUBLIC_NEWSLETTER_FORM_ACTION || "";
+export const NEWSLETTER_EMAIL_FIELD: string = import.meta.env.PUBLIC_NEWSLETTER_EMAIL_FIELD || "email_address";
+
+export const AFFILIATE_DISCLOSURE =
+  "Some gear links on Strike School Golf are affiliate links. If you buy through one, we may earn a commission at no extra cost to you. Commissions never affect a video's Blended Score or rank.";

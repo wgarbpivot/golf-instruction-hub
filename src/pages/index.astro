@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import HomeHero from "../components/HomeHero.astro";
 import CategoryExplorer from "../components/CategoryExplorer.astro";
 import AdSlot from "../components/AdSlot.astro";
+import NewsletterSignup from "../components/NewsletterSignup.astro";
 import {
   CATEGORIES,
   getCategoryVideos,
@@ -137,6 +138,10 @@ const jsonLd = [
 
   <!-- Interactive Top 5 Across Every Category -->
   <CategoryExplorer />
+
+  <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+    <NewsletterSignup />
+  </div>
 
   <!-- Compact Blended Score Methodology Strip -->
   <section class="mx-auto max-w-6xl px-4 py-6 sm:px-6">

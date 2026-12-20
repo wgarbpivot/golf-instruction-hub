@@ -1,13 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { CATEGORIES, getAllVideos, getTotalViews, formatCompactNumber } from "../data/site";
+import { CATEGORIES, CONTACT_EMAIL, AFFILIATE_DISCLOSURE } from "../data/site";
+import NewsletterSignup from "../components/NewsletterSignup.astro";
 
-const totalViews = getTotalViews(getAllVideos());
 ---
 
 <BaseLayout
   title="About Strike School Golf"
-  description="Learn about Strike School Golf—an independent, data-driven directory of the top 125 YouTube golf instruction videos ranked by verified views, likes, and engagement."
+  description="Who runs Strike School Golf, how we pick and rank the best YouTube golf lessons, how the site makes money, and how to contact us."
   canonicalPath="/about"
   activeSlug="about"
 >
@@ -26,25 +26,53 @@ const totalViews = getTotalViews(getAllVideos());
   </section>
 
   <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 space-y-8">
+    <!-- PERSONALIZE: add a photo, your handicap, and a sentence or two about your own game. -->
     <section class="editorial-card p-6 sm:p-8 space-y-4 text-sm leading-relaxed text-charcoal/85">
       <h2 class="font-display text-2xl font-semibold text-pine">
-        Why We Built This Hub
+        Who Runs Strike School Golf
       </h2>
       <p>
-        YouTube is the largest library of free golf coaching in the world, with hundreds of millions of views across PGA professionals, tour coaches, and independent instructors. Yet finding the most dependable lesson for a specific fault—like curing a driver slice or stopping fat iron shots—often means sifting through clickbait and contradictory advice.
+        Strike School Golf is built and run by Walter, an everyday golfer in Massachusetts who plays, practices, and works on his game like you do. The site started with a simple frustration: there is more great free golf instruction on YouTube than anyone could ever watch, and no easy way to find the lesson that fixes <em>your</em> miss.
       </p>
       <p>
-        Strike School Golf organizes the top 25 lessons in each of five essential categories—{CATEGORIES.map((c) => c.name).join(", ")}—representing over <strong>{formatCompactNumber(totalViews)}</strong> verified YouTube views. Every video is ranked by a transparent Blended Score that weighs both reach (views) and viewer approval (likes and like-to-view ratio).
-      </p>
-      <h3 class="pt-2 font-display text-xl font-semibold text-pine">
-        Creator Attribution &amp; Independence
-      </h3>
-      <p>
-        All embedded lessons are served through official YouTube privacy-enhanced embeds (<code>youtube-nocookie.com</code>) and credited directly to their creators with links to the original YouTube watch pages. Our written summaries and FAQs are original syntheses of recurring fundamentals—never copied scripts or remixed footage.
-      </p>
-      <p>
-        Rankings are never for sale. Future display ads, affiliate recommendations, or clearly labeled sponsor placements never influence a video's Blended Score or rank.
+        So the site does the sorting for you. Every lesson here is one a real golfer would send a friend, ranked so the best place to start is at the top.
       </p>
     </section>
+
+    <section class="editorial-card p-6 sm:p-8 space-y-4 text-sm leading-relaxed text-charcoal/85">
+      <h2 class="font-display text-2xl font-semibold text-pine">
+        How the Lessons Are Picked
+      </h2>
+      <p>
+        We organize the top 25 lessons in each of five categories ({CATEGORIES.map((c) => c.name).join(", ")}). Each one is ranked by a transparent Blended Score that weighs reach (views) and viewer approval (likes and like-to-view ratio). The full formula is on our <a href="/methodology" class="font-medium text-pine underline">methodology page</a>.
+      </p>
+      <h3 class="pt-2 font-display text-xl font-semibold text-pine">
+        Creator Attribution
+      </h3>
+      <p>
+        All lessons play through YouTube's privacy-enhanced embeds (<code>youtube-nocookie.com</code>) and are credited to their creators, with links to the original videos. Our summaries and FAQs are written by us. We never copy scripts or re-upload footage.
+      </p>
+    </section>
+
+    <section id="how-we-make-money" class="editorial-card scroll-mt-20 p-6 sm:p-8 space-y-4 text-sm leading-relaxed text-charcoal/85">
+      <h2 class="font-display text-2xl font-semibold text-pine">
+        How the Site Makes Money
+      </h2>
+      <p>{AFFILIATE_DISCLOSURE}</p>
+      <p>
+        The site may also show clearly labeled display ads or sponsor placements. Rankings are never for sale: no ad, affiliate relationship, or sponsor changes where a video ranks.
+      </p>
+    </section>
+
+    <section id="contact" class="editorial-card scroll-mt-20 p-6 sm:p-8 space-y-3 text-sm leading-relaxed text-charcoal/85">
+      <h2 class="font-display text-2xl font-semibold text-pine">
+        Contact
+      </h2>
+      <p>
+        Found a lesson we missed, a broken link, or a mistake? Want to sponsor a category? Email <a href={"mailto:" + CONTACT_EMAIL} class="font-medium text-pine underline">{CONTACT_EMAIL}</a>.
+      </p>
+    </section>
+
+    <NewsletterSignup />
   </div>
 </BaseLayout>

@@ -1,9 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { getAllVideos, getTotalViews, formatCompactNumber } from "../data/site";
-
-const allVideos = getAllVideos();
-const totalViews = getTotalViews(allVideos);
+import { CONTACT_EMAIL } from "../data/site";
 ---
 
 <BaseLayout
@@ -37,8 +34,8 @@ const totalViews = getTotalViews(allVideos);
         <span class="mt-1 block text-xs font-medium uppercase tracking-wider text-muted">High-Intent Categories</span>
       </div>
       <div class="editorial-card p-5 text-center">
-        <span class="block font-display text-3xl font-semibold text-pine">{formatCompactNumber(totalViews)}+</span>
-        <span class="mt-1 block text-xs font-medium uppercase tracking-wider text-muted">Curated Video Views</span>
+        <span class="block font-display text-3xl font-semibold text-pine">Weekly</span>
+        <span class="mt-1 block text-xs font-medium uppercase tracking-wider text-muted">Ranking Refresh</span>
       </div>
     </div>
 
@@ -67,10 +64,12 @@ const totalViews = getTotalViews(allVideos);
         Interested in Sponsoring a Category?
       </h2>
       <p class="mt-2 text-sm leading-relaxed text-ivory/80">
-        We partner with golf equipment brands, training aid makers, golf travel destinations, and instruction platforms. Direct sponsor inquiries and media kit requests are opening alongside our custom domain launch.
+        We partner with golf equipment brands, training aid makers, golf travel destinations, and instruction platforms. Email us for current traffic figures, available categories, and rates.
       </p>
-      <p class="mt-4 text-xs text-gold">
-        Check back soon for our direct sponsor contact email or reach out via our GitHub repository.
+      <p class="mt-4">
+        <a href={"mailto:" + CONTACT_EMAIL + "?subject=Sponsorship%20inquiry"} class="inline-block rounded-lg bg-gold px-5 py-3 text-sm font-semibold text-pine-dark hover:brightness-105">
+          Email {CONTACT_EMAIL}
+        </a>
       </p>
     </section>
   </div>

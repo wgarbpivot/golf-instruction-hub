@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-import { CATEGORIES, dataset } from "../data/site";
+import { CATEGORIES, dataset, CONTACT_EMAIL, AFFILIATE_DISCLOSURE } from "../data/site";
 
 interface Props {
   title: string;
@@ -242,6 +242,9 @@ const siteGraph = {
             <p class="mt-4 text-xs text-ivory/55">
               Rankings data verified: {dataset.ranking_updated_at}. All embedded YouTube videos remain the property of their respective creators.
             </p>
+            <p class="mt-2 text-xs text-ivory/55">
+              {AFFILIATE_DISCLOSURE} <a href={"mailto:" + CONTACT_EMAIL} class="underline hover:text-gold">{CONTACT_EMAIL}</a>
+            </p>
           </div>
 
           <div>
@@ -271,6 +274,7 @@ const siteGraph = {
               <li><a href="/faq" class="text-ivory/80 hover:text-gold transition-colors">Golf Instruction FAQ</a></li>
               <li><a href="/about" class="text-ivory/80 hover:text-gold transition-colors">About the Hub</a></li>
               <li><a href="/advertise" class="text-ivory/80 hover:text-gold transition-colors">Advertise &amp; Sponsors</a></li>
+              <li><a href="/about#contact" class="text-ivory/80 hover:text-gold transition-colors">Contact</a></li>
               <li><a href="/privacy-policy" class="text-ivory/80 hover:text-gold transition-colors">Privacy Policy</a></li>
             </ul>
           </div>
